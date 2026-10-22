@@ -1,0 +1,37 @@
+﻿flowchart LR
+    subgraph USER
+        direction TB
+        A((Mulai)) --> B[User membuka dashboard]
+        B --> C[User memilih menu Profil]
+        F[User mengubah data profil]
+        G[User klik Simpan]
+        M[Profil berhasil diperbarui]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem menampilkan form profil]
+        H[Sistem melakukan validasi data]
+        I{Apakah data valid?}
+        J[Pesan error data tidak valid]
+        L[Sistem menampilkan pesan berhasil]
+    end
+
+    subgraph DATABASE
+        direction TB
+        E[(Mengambil data profil)]
+        K[(Memperbarui data user dan profil)]
+    end
+
+    C --> E
+    E --> D
+    D --> F
+    G --> H
+    H --> I
+    I -- Tidak --> J
+    J --> F
+    I -- Ya --> K
+    K --> L
+    L --> M
+    M --> Z

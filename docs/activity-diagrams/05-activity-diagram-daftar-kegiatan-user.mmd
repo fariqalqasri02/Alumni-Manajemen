@@ -1,0 +1,48 @@
+﻿flowchart LR
+    subgraph USER
+        direction TB
+        A((Mulai)) --> B[User membuka dashboard]
+        B --> C[User memilih menu Kegiatan]
+        F[User melihat daftar kegiatan]
+        G[User memilih detail kegiatan]
+        J[User klik Daftar Kegiatan]
+        Q[Pendaftaran kegiatan berhasil]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem meminta data kegiatan]
+        E[Sistem menampilkan daftar kegiatan]
+        H[Sistem menampilkan detail kegiatan]
+        K[Sistem mengecek status pendaftaran]
+        L{Sudah terdaftar?}
+        M[Sistem menampilkan status sudah terdaftar]
+        P[Sistem menampilkan pesan berhasil]
+    end
+
+    subgraph DATABASE
+        direction TB
+        N[(Mengambil kegiatan published)]
+        I[(Mengambil detail kegiatan)]
+        O[(Cek data pendaftaran user)]
+        R[(Menyimpan pendaftaran kegiatan)]
+    end
+
+    C --> D
+    D --> N
+    N --> E
+    E --> F
+    F --> G
+    G --> I
+    I --> H
+    H --> J
+    J --> K
+    K --> O
+    O --> L
+    L -- Ya --> M
+    M --> Z
+    L -- Tidak --> R
+    R --> P
+    P --> Q
+    Q --> Z

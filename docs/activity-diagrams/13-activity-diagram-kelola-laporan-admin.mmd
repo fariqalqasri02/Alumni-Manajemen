@@ -1,0 +1,41 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin membuka dashboard]
+        B --> C[Admin memilih menu Laporan]
+        H[Admin melihat laporan]
+        I{Pilih aksi?}
+        J[Admin memilih export PDF]
+        K[Admin memilih export Excel]
+        P[Admin mengunduh laporan]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem mengolah data laporan]
+        G[Sistem menampilkan laporan]
+        L[Sistem generate PDF]
+        M[Sistem generate Excel]
+        O[Sistem menampilkan file laporan]
+    end
+
+    subgraph DATABASE
+        direction TB
+        E[(Mengambil data user, lowongan, kegiatan, pendaftaran, tracer)]
+    end
+
+    C --> D
+    D --> E
+    E --> G
+    G --> H
+    H --> I
+    I -- Export PDF --> J
+    J --> L
+    L --> O
+    I -- Export Excel --> K
+    K --> M
+    M --> O
+    O --> P
+    P --> Z
+    I -- Tidak Export --> Z

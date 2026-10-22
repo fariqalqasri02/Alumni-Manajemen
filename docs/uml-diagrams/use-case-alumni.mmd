@@ -1,0 +1,16 @@
+flowchart TB
+    Alumni["Aktor: Alumni"]
+    Register["Registrasi akun alumni"]
+    Login["Login"]
+    Dashboard["Dashboard alumni"]
+    Access["Akses Alumni"]
+
+    Alumni --> Register --> Login --> Dashboard --> Access
+    Alumni --> Login
+
+    Access --> Profile["Kelola profil alumni<br/>- Ubah nama, email, NIM, telepon<br/>- Ubah alamat, tahun lulus, prodi<br/>- Ubah skill dan pengalaman<br/>- Ubah perusahaan dan posisi<br/>- Ubah password<br/>- Hapus akun"]
+    Profile --> Jobs["Akses lowongan kerja<br/>- Lihat daftar lowongan<br/>- Cari lowongan<br/>- Filter tipe pekerjaan<br/>- Lihat detail lowongan"]
+    Jobs --> Events["Akses kegiatan karier<br/>- Lihat daftar kegiatan<br/>- Lihat detail kegiatan<br/>- Daftar kegiatan"]
+    Events --> Tracer["Isi tracer study<br/>- Status pekerjaan<br/>- Perusahaan dan jabatan<br/>- Masa tunggu kerja<br/>- Gaji<br/>- Relevansi kompetensi<br/>- Masukan alumni"]
+    Tracer --> Notifications["Notifikasi sistem<br/>- Lihat notifikasi umum<br/>- Lihat notifikasi pribadi"]
+    Notifications --> Logout["Logout"]

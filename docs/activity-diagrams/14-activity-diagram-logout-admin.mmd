@@ -1,0 +1,27 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin berada di dashboard admin]
+        B --> C[Admin klik Logout]
+        G[Admin keluar dari sistem]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem memproses logout]
+        E[Sistem menghapus session login]
+        F[Sistem mengarahkan ke halaman awal]
+    end
+
+    subgraph DATABASE
+        direction TB
+        H[(Session admin diperbarui atau dihapus)]
+    end
+
+    C --> D
+    D --> H
+    H --> E
+    E --> F
+    F --> G
+    G --> Z

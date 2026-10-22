@@ -5,31 +5,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'Portal Alumni FST') }}</title>
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="auth-shell" style="animation: fadeIn 0.5s ease-in-out;">
-            <div class="auth-stage mx-auto flex max-w-6xl items-center justify-center">
-                <div class="auth-content-grid">
-                    <div class="hidden text-white lg:block">
-                        <span class="badge-soft-dark">Sistem Manajemen Alumni</span>
-                        <h1 class="mt-5 text-5xl font-bold leading-tight">Portal karier yang nyaman dipakai di desktop, tablet, dan mobile.</h1>
-                        <p class="mt-5 max-w-xl text-base text-slate-300">Mahasiswa, alumni, dan admin dapat mengelola data, mengakses peluang karier, tracer study, dan laporan dalam satu aplikasi Laravel yang responsif.</p>
-                    </div>
+    <body class="font-sans text-gray-900 antialiased bg-[#f0f4f9]">
+        <div class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8 relative overflow-hidden bg-gradient-to-br from-[#e8eff8] via-[#f3f7fc] to-[#e4edf7]">
+            <!-- Subtle Ambient Background Glows -->
+            <div class="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-blue-300/25 blur-3xl" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-sky-300/20 blur-3xl" aria-hidden="true"></div>
 
-                    <div class="mx-auto w-full max-w-lg">
-                        <div class="mb-5 flex justify-center lg:hidden">
+
+
+            <!-- Main Stage -->
+            <div class="w-full max-w-4xl lg:max-w-[960px] z-10 flex justify-center">
+                @if (request()->routeIs('login') || request()->routeIs('register'))
+                    {{ $slot }}
+                @else
+                    <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl shadow-blue-950/10 border border-slate-100">
+                        <div class="mb-5 flex justify-center">
                             <a href="/">
-                                <x-application-logo class="h-16 w-16 fill-current text-white" />
+                                <img src="{{ asset('assets/logo uinril.png') }}" alt="Logo" class="h-12 w-12 object-contain">
                             </a>
                         </div>
-                        <div class="auth-card">
-                            {{ $slot }}
-                        </div>
+                        {{ $slot }}
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </body>

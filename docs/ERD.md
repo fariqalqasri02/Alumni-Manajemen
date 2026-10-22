@@ -15,7 +15,6 @@ erDiagram
         string name
         string email
         string role
-        string user_type
         string nim
         string phone
         string password

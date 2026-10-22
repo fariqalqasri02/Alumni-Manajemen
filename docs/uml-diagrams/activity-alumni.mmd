@@ -1,0 +1,62 @@
+flowchart TB
+    Start((Mulai))
+    Open[Alumni membuka aplikasi]
+    HasAccount{Sudah punya akun?}
+    Register[Isi form registrasi nama, email, NIM, telepon, password]
+    ValidateRegister[Sistem validasi data registrasi]
+    RegisterValid{Data valid?}
+    SaveAccount[(Simpan users dan user_profiles)]
+    Login[Alumni login]
+    Auth[Sistem validasi email dan password]
+    AuthValid{Login valid?}
+    Error[Tampilkan pesan error]
+    Dashboard[Tampilkan dashboard alumni]
+    Menu{Alumni memilih menu}
+
+    Profile[Kelola profil]
+    EditProfile[Ubah identitas, pendidikan, skill, pengalaman, pekerjaan]
+    ValidateProfile[Validasi data profil]
+    SaveProfile[(Update users dan user_profiles)]
+
+    Jobs[Lihat lowongan]
+    SearchJobs[Cari atau filter lowongan]
+    JobList[(Ambil job_vacancies yang published)]
+    DetailJob[Lihat detail lowongan]
+
+    Events[Lihat kegiatan karier]
+    EventList[(Ambil career_events yang published)]
+    DetailEvent[Lihat detail kegiatan]
+    RegisterEvent{Daftar kegiatan?}
+    SaveRegistration[(Simpan event_registrations jika belum terdaftar)]
+
+    Tracer[Isi tracer study]
+    FillTracer[Isi status kerja, perusahaan, jabatan, gaji, relevansi, masukan]
+    ValidateTracer[Validasi data tracer study]
+    SaveTracer[(Update tracer_studies tahun berjalan)]
+
+    Notifications[Lihat notifikasi]
+    NotificationDB[(Ambil system_notifications umum atau milik user)]
+
+    Success[Tampilkan data terbaru atau pesan berhasil]
+    Logout[Alumni logout]
+    End((Selesai))
+
+    Start --> Open --> HasAccount
+    HasAccount -- Tidak --> Register --> ValidateRegister --> RegisterValid
+    RegisterValid -- Tidak --> Error --> Register
+    RegisterValid -- Ya --> SaveAccount --> Login
+    HasAccount -- Ya --> Login
+    Login --> Auth --> AuthValid
+    AuthValid -- Tidak --> Error --> Login
+    AuthValid -- Ya --> Dashboard --> Menu
+
+    Menu -- Profil --> Profile --> EditProfile --> ValidateProfile --> SaveProfile --> Success
+    Menu -- Lowongan --> Jobs --> SearchJobs --> JobList --> DetailJob --> Success
+    Menu -- Kegiatan --> Events --> EventList --> DetailEvent --> RegisterEvent
+    RegisterEvent -- Ya --> SaveRegistration --> Success
+    RegisterEvent -- Tidak --> Success
+    Menu -- Tracer study --> Tracer --> FillTracer --> ValidateTracer --> SaveTracer --> Success
+    Menu -- Notifikasi --> Notifications --> NotificationDB --> Success
+
+    Success --> Menu
+    Menu -- Logout --> Logout --> End

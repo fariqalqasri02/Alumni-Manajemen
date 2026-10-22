@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->enum('role', ['admin', 'user'])->default('user');
-            $table->enum('user_type', ['mahasiswa', 'alumni'])->default('mahasiswa');
+            $table->enum('user_type', ['alumni'])->default('alumni');
             $table->string('nim')->nullable()->unique();
             $table->string('phone')->nullable();
             $table->timestamp('email_verified_at')->nullable();

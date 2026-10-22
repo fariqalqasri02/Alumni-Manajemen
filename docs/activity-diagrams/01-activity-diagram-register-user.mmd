@@ -1,0 +1,36 @@
+﻿flowchart LR
+    subgraph USER
+        direction TB
+        A((Mulai)) --> B[User membuka aplikasi]
+        B --> C[User memilih menu Register]
+        C --> D[User mengisi form register]
+        D --> E[User klik tombol Buat Akun]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        F[Sistem menampilkan halaman utama]
+        G[Sistem menampilkan form register]
+        H[Sistem melakukan validasi data input]
+        I{Apakah data valid?}
+        J[Pesan error data tidak valid atau email sudah terdaftar]
+        K[Sistem menampilkan pesan akun berhasil dibuat]
+    end
+
+    subgraph DATABASE
+        direction TB
+        L[(Menyimpan data register ke tabel user)]
+        M[(Memberikan status hasil penyimpanan ke sistem)]
+    end
+
+    B --> F
+    C --> G
+    E --> H
+    H --> I
+    I -- Tidak --> J
+    J --> D
+    I -- Ya --> L
+    L --> M
+    M --> K
+    K --> Z

@@ -14,8 +14,14 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        // Jika user alumni sudah login, langsung ke dashboard alumni
+        if (Auth::check() && ! Auth::user()->isAdmin()) {
+            return redirect()->route('dashboard');
+        }
+
+        // Jika admin membuka /login atau tamu, tampilkan halaman login alumni
         return view('auth.login');
     }
 
@@ -24,9 +30,20 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // Jika sebelumnya ada sesi admin yang login, logout sesi lama terlebih dahulu
+        if (Auth::check()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
+
         $request->authenticate();
 
         $request->session()->regenerate();
+
+        if ($request->user()->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard', absolute: false));
+        }
 
         return redirect()->intended(route('dashboard', absolute: false));
     }
@@ -41,6 +58,10 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
+
+        if ($request->filled('redirect_to')) {
+            return redirect($request->input('redirect_to'));
+        }
 
         return redirect('/');
     }

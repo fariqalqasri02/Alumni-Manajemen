@@ -1,0 +1,71 @@
+flowchart TB
+    alumni["Alumni"]
+    admin["Admin"]
+
+    subgraph system["Sistem Manajemen Alumni"]
+        direction LR
+
+        subgraph common["Use case umum"]
+            direction TB
+            UCLogin(("Login"))
+            UCDashboard(("Melihat dashboard"))
+            UCLogout(("Logout"))
+        end
+
+        subgraph alumniCases["Use case alumni"]
+            direction TB
+            UCRegister(("Registrasi akun alumni"))
+            UCProfile(("Mengelola profil alumni"))
+            UCPassword(("Mengubah password"))
+            UCDeleteAccount(("Menghapus akun"))
+            UCJobs(("Mengakses lowongan kerja"))
+            UCJobSearch(("Mencari dan filter lowongan"))
+            UCJobDetail(("Melihat detail lowongan"))
+            UCEvents(("Mengakses kegiatan karier"))
+            UCEventDetail(("Melihat detail kegiatan"))
+            UCEventRegister(("Mendaftar kegiatan"))
+            UCTracer(("Mengisi atau mengubah tracer study"))
+            UCNotifications(("Melihat notifikasi sistem"))
+        end
+
+        subgraph adminCases["Use case admin"]
+            direction TB
+            UCManageUsers(("Mengelola data alumni"))
+            UCManageJobs(("Mengelola lowongan kerja"))
+            UCManageEvents(("Mengelola kegiatan karier"))
+            UCManageTracer(("Mengelola hasil tracer study"))
+            UCReports(("Melihat laporan sistem"))
+            UCExportPdf(("Export laporan PDF"))
+            UCExportExcel(("Export laporan Excel"))
+            UCPublishNotif(("Membuat notifikasi lowongan/kegiatan"))
+        end
+    end
+
+    alumni --> UCRegister
+    alumni --> UCLogin
+    alumni --> UCProfile
+    alumni --> UCJobs
+    alumni --> UCEvents
+    alumni --> UCTracer
+    alumni --> UCNotifications
+    alumni --> UCLogout
+
+    admin --> UCLogin
+    admin --> UCManageUsers
+    admin --> UCManageJobs
+    admin --> UCManageEvents
+    admin --> UCManageTracer
+    admin --> UCReports
+    admin --> UCLogout
+
+    UCLogin --> UCDashboard
+    UCProfile -. include .-> UCPassword
+    UCProfile -. include .-> UCDeleteAccount
+    UCJobs -. include .-> UCJobSearch
+    UCJobs -. include .-> UCJobDetail
+    UCEvents -. include .-> UCEventDetail
+    UCEvents -. include .-> UCEventRegister
+    UCManageJobs -. include .-> UCPublishNotif
+    UCManageEvents -. include .-> UCPublishNotif
+    UCReports -. include .-> UCExportPdf
+    UCReports -. include .-> UCExportExcel

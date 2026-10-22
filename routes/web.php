@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\CareerEventController;
@@ -17,6 +18,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
+    Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/lowongan', [JobVacancyController::class, 'index'])->name('jobs.index');
@@ -30,7 +33,10 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.dashboard'));
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('jobs', JobVacancyController::class)->parameters(['jobs' => 'jobVacancy'])->except(['show']);
+    Route::post('events/purge-expired', [CareerEventController::class, 'purgeExpired'])->name('events.purge-expired');
     Route::resource('events', CareerEventController::class)->parameters(['events' => 'careerEvent'])->except(['show']);
     Route::resource('tracer-studies', TracerStudyController::class)->only(['index', 'show', 'destroy']);
 

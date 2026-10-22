@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -29,14 +30,13 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-        $currentUserType = $request->user()->user_type ?: 'mahasiswa';
 
         $request->user()->fill([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'nim' => $validated['nim'] ?? null,
             'phone' => $validated['phone'] ?? null,
-            'user_type' => ($validated['user_type'] ?? null) ?: $currentUserType,
+            'user_type' => 'alumni',
         ]);
 
         if ($request->user()->isDirty('email')) {
@@ -60,6 +60,64 @@ class ProfileController extends Controller
         );
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+    /**
+     * Update user avatar (file upload or camera snapshot).
+     */
+    public function updateAvatar(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'avatar_file' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'avatar_camera' => ['nullable', 'string'],
+        ]);
+
+        $user = $request->user();
+
+        // 1. If file uploaded from gallery
+        if ($request->hasFile('avatar_file')) {
+            if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+            $path = $request->file('avatar_file')->store('avatars', 'public');
+            $user->avatar = $path;
+            $user->save();
+        }
+        // 2. If camera snapshot sent as base64
+        elseif ($cameraData = $request->input('avatar_camera')) {
+            if (preg_match('/^data:image\/(\w+);base64,/', $cameraData, $type)) {
+                $data = substr($cameraData, strpos($cameraData, ',') + 1);
+                $type = strtolower($type[1]);
+                $data = base64_decode($data);
+
+                if ($data !== false) {
+                    if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+                        Storage::disk('public')->delete($user->avatar);
+                    }
+                    $filename = 'avatars/' . uniqid('camera_', true) . '.' . ($type === 'jpeg' ? 'jpg' : $type);
+                    Storage::disk('public')->put($filename, $data);
+                    $user->avatar = $filename;
+                    $user->save();
+                }
+            }
+        }
+
+        return Redirect::route('profile.edit')->with('status', 'avatar-updated');
+    }
+
+    /**
+     * Remove user avatar.
+     */
+    public function destroyAvatar(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+            Storage::disk('public')->delete($user->avatar);
+        }
+        $user->avatar = null;
+        $user->save();
+
+        return Redirect::route('profile.edit')->with('status', 'avatar-deleted');
     }
 
     /**

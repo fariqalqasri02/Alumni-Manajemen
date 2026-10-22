@@ -1,0 +1,42 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin membuka dashboard]
+        B --> C[Admin memilih menu Kelola User]
+        F[Admin melihat daftar user]
+        G[Admin mencari atau memilih user]
+        H[Admin mengubah role atau tipe user]
+        N[Data user berhasil diperbarui]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem meminta data user]
+        E[Sistem menampilkan daftar user]
+        I[Sistem melakukan validasi data]
+        J{Apakah data valid?}
+        K[Pesan error data tidak valid]
+        M[Sistem menampilkan pesan berhasil]
+    end
+
+    subgraph DATABASE
+        direction TB
+        O[(Mengambil data user)]
+        L[(Memperbarui role atau tipe user)]
+    end
+
+    C --> D
+    D --> O
+    O --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- Tidak --> K
+    K --> H
+    J -- Ya --> L
+    L --> M
+    M --> N
+    N --> Z

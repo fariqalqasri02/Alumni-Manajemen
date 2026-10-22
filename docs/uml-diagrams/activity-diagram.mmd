@@ -1,0 +1,83 @@
+flowchart TB
+    Start((Mulai))
+    Open[Pengguna membuka aplikasi]
+    Home[Sistem menampilkan halaman utama]
+    NeedRegister{Pengguna alumni baru?}
+    Register[Alumni mengisi form registrasi]
+    ValidateRegister[Sistem validasi registrasi]
+    SaveAccount[(Simpan users dan user_profiles)]
+    RegisterValid{Data valid?}
+    Login[Pengguna login]
+    Auth[Sistem validasi email dan password]
+    AuthValid{Login valid?}
+    Error[Tampilkan pesan error]
+    Dashboard[Sistem menampilkan dashboard]
+    Role{Role pengguna}
+
+    subgraph alumniFlow["Aktivitas alumni"]
+        direction TB
+        AlumniMenu{Pilih fitur alumni}
+        Profile[Kelola profil alumni]
+        ProfileDB[(Update users dan user_profiles)]
+        Jobs[Lihat, cari, filter, dan detail lowongan]
+        JobsDB[(Ambil job_vacancies published)]
+        Events[Lihat detail dan daftar kegiatan]
+        EventsDB[(Ambil career_events published)]
+        RegisterEventDB[(Simpan event_registrations)]
+        Tracer[Isi atau ubah tracer study tahun berjalan]
+        TracerDB[(Update tracer_studies)]
+        Notifications[Lihat notifikasi]
+        NotificationDB[(Ambil system_notifications)]
+    end
+
+    subgraph adminFlow["Aktivitas admin"]
+        direction TB
+        AdminMenu{Pilih fitur admin}
+        Users[Kelola data alumni dan role]
+        UsersDB[(Ambil/update users dan user_profiles)]
+        ManageJobs[Tambah, edit, publish, draft, hapus lowongan]
+        ManageJobsDB[(Update job_vacancies)]
+        JobNotif[(Buat notifikasi lowongan)]
+        ManageEvents[Tambah, edit, publish, draft, hapus kegiatan]
+        ManageEventsDB[(Update career_events)]
+        EventNotif[(Buat notifikasi kegiatan)]
+        ManageTracer[Lihat detail atau hapus tracer study]
+        ManageTracerDB[(Ambil/hapus tracer_studies)]
+        Reports[Lihat laporan dan statistik]
+        ReportsDB[(Ambil users, jobs, events, registrations, tracer)]
+        Export{Export laporan?}
+        Pdf[Generate PDF]
+        Excel[Generate Excel]
+    end
+
+    Success[Tampilkan data terbaru atau pesan berhasil]
+    Logout[Pengguna logout]
+    End((Selesai))
+
+    Start --> Open --> Home --> NeedRegister
+    NeedRegister -- Ya --> Register --> ValidateRegister --> RegisterValid
+    RegisterValid -- Tidak --> Error --> Register
+    RegisterValid -- Ya --> SaveAccount --> Login
+    NeedRegister -- Tidak --> Login
+    Login --> Auth --> AuthValid
+    AuthValid -- Tidak --> Error --> Login
+    AuthValid -- Ya --> Dashboard --> Role
+
+    Role -- Alumni --> AlumniMenu
+    AlumniMenu -- Profil --> Profile --> ProfileDB --> Success
+    AlumniMenu -- Lowongan --> Jobs --> JobsDB --> Success
+    AlumniMenu -- Kegiatan --> Events --> EventsDB --> RegisterEventDB --> Success
+    AlumniMenu -- Tracer study --> Tracer --> TracerDB --> Success
+    AlumniMenu -- Notifikasi --> Notifications --> NotificationDB --> Success
+
+    Role -- Admin --> AdminMenu
+    AdminMenu -- Alumni --> Users --> UsersDB --> Success
+    AdminMenu -- Lowongan --> ManageJobs --> ManageJobsDB --> JobNotif --> Success
+    AdminMenu -- Kegiatan --> ManageEvents --> ManageEventsDB --> EventNotif --> Success
+    AdminMenu -- Tracer study --> ManageTracer --> ManageTracerDB --> Success
+    AdminMenu -- Laporan --> Reports --> ReportsDB --> Export
+    Export -- PDF --> Pdf --> Success
+    Export -- Excel --> Excel --> Success
+    Export -- Tidak export --> Success
+
+    Success --> Logout --> End

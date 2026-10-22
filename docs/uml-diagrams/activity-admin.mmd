@@ -1,0 +1,80 @@
+flowchart TB
+    Start((Mulai))
+    Open[Admin membuka halaman login]
+    Login[Admin mengisi email dan password]
+    Auth[Sistem validasi login]
+    CheckRole{Login valid dan role admin?}
+    Error[Tampilkan pesan error]
+    Dashboard[Tampilkan dashboard admin]
+    Menu{Admin memilih menu}
+
+    Users[Kelola data alumni]
+    SearchUsers[Cari alumni berdasarkan nama, email, atau NIM]
+    UpdateRole[Ubah role admin/user]
+    SaveUsers[(Update tabel users)]
+
+    Jobs[Kelola lowongan kerja]
+    JobAction{Pilih aksi lowongan}
+    AddJob[Tambah lowongan]
+    EditJob[Edit atau ubah publish/draft lowongan]
+    DeleteJob[Hapus lowongan]
+    ValidateJob[Validasi data lowongan]
+    SaveJob[(Simpan/update job_vacancies)]
+    RemoveJob[(Hapus job_vacancies)]
+    JobNotif[(Buat system_notifications tipe job)]
+
+    Events[Kelola kegiatan karier]
+    EventAction{Pilih aksi kegiatan}
+    AddEvent[Tambah kegiatan]
+    EditEvent[Edit atau ubah publish/draft kegiatan]
+    DeleteEvent[Hapus kegiatan]
+    ValidateEvent[Validasi data kegiatan]
+    SaveEvent[(Simpan/update career_events)]
+    RemoveEvent[(Hapus career_events)]
+    EventNotif[(Buat system_notifications tipe event)]
+
+    Tracer[Kelola tracer study]
+    TracerAction{Pilih aksi tracer}
+    ViewTracer[Lihat daftar atau detail tracer]
+    DeleteTracer[Hapus data tracer]
+    TracerDB[(Ambil/hapus tracer_studies)]
+
+    Reports[Kelola laporan]
+    ReportDB[(Ambil users, job_vacancies, career_events, event_registrations, tracer_studies)]
+    ReportAction{Export laporan?}
+    ExportPdf[Generate file PDF]
+    ExportExcel[Generate file Excel]
+
+    Success[Tampilkan data terbaru atau pesan berhasil]
+    Logout[Admin logout]
+    End((Selesai))
+
+    Start --> Open --> Login --> Auth --> CheckRole
+    CheckRole -- Tidak --> Error --> Login
+    CheckRole -- Ya --> Dashboard --> Menu
+
+    Menu -- Data alumni --> Users --> SearchUsers --> UpdateRole --> SaveUsers --> Success
+
+    Menu -- Lowongan --> Jobs --> JobAction
+    JobAction -- Tambah --> AddJob --> ValidateJob
+    JobAction -- Edit/publish/draft --> EditJob --> ValidateJob
+    ValidateJob --> SaveJob --> JobNotif --> Success
+    JobAction -- Hapus --> DeleteJob --> RemoveJob --> Success
+
+    Menu -- Kegiatan --> Events --> EventAction
+    EventAction -- Tambah --> AddEvent --> ValidateEvent
+    EventAction -- Edit/publish/draft --> EditEvent --> ValidateEvent
+    ValidateEvent --> SaveEvent --> EventNotif --> Success
+    EventAction -- Hapus --> DeleteEvent --> RemoveEvent --> Success
+
+    Menu -- Tracer study --> Tracer --> TracerAction
+    TracerAction -- Lihat detail --> ViewTracer --> TracerDB --> Success
+    TracerAction -- Hapus --> DeleteTracer --> TracerDB --> Success
+
+    Menu -- Laporan --> Reports --> ReportDB --> ReportAction
+    ReportAction -- PDF --> ExportPdf --> Success
+    ReportAction -- Excel --> ExportExcel --> Success
+    ReportAction -- Tidak export --> Success
+
+    Success --> Menu
+    Menu -- Logout --> Logout --> End

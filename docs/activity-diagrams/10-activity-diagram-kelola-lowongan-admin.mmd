@@ -1,0 +1,55 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin membuka dashboard]
+        B --> C[Admin memilih menu Kelola Lowongan]
+        F[Admin melihat daftar lowongan]
+        G{Pilih aksi?}
+        H[Admin tambah data lowongan]
+        I[Admin edit data lowongan]
+        J[Admin publish atau draft lowongan]
+        K[Admin hapus lowongan]
+        R[Data lowongan berhasil diproses]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem meminta data lowongan]
+        E[Sistem menampilkan daftar lowongan]
+        L[Sistem melakukan validasi data]
+        M{Apakah data valid?}
+        N[Pesan error data tidak valid]
+        O[Sistem menampilkan konfirmasi hapus]
+        Q[Sistem menampilkan pesan berhasil]
+    end
+
+    subgraph DATABASE
+        direction TB
+        S[(Mengambil data lowongan)]
+        P[(Menyimpan atau memperbarui data lowongan)]
+        T[(Menghapus data lowongan)]
+    end
+
+    C --> D
+    D --> S
+    S --> E
+    E --> F
+    F --> G
+    G -- Tambah --> H
+    H --> L
+    G -- Edit --> I
+    I --> L
+    G -- Publish atau Draft --> J
+    J --> L
+    L --> M
+    M -- Tidak --> N
+    N --> G
+    M -- Ya --> P
+    P --> Q
+    Q --> R
+    R --> Z
+    G -- Hapus --> K
+    K --> O
+    O --> T
+    T --> Q

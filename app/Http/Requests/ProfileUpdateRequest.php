@@ -28,7 +28,6 @@ class ProfileUpdateRequest extends FormRequest
             ],
             'nim' => ['nullable', 'string', 'max:50', Rule::unique(User::class)->ignore($this->user()->id)],
             'phone' => ['nullable', 'string', 'max:30'],
-            'user_type' => ['nullable', 'in:mahasiswa,alumni'],
             'address' => ['nullable', 'string'],
             'graduation_year' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'study_program' => ['nullable', 'string', 'max:255'],

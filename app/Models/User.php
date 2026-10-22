@@ -27,6 +27,7 @@ class User extends Authenticatable
         'user_type',
         'nim',
         'phone',
+        'avatar',
         'password',
     ];
 
@@ -86,5 +87,17 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function getAvatarUrlAttribute(): string
+    {
+        if ($this->avatar) {
+            if (str_starts_with($this->avatar, 'http://') || str_starts_with($this->avatar, 'https://') || str_starts_with($this->avatar, 'data:')) {
+                return $this->avatar;
+            }
+            return asset('storage/' . $this->avatar);
+        }
+
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=006CFF&color=ffffff&bold=true&size=128';
     }
 }

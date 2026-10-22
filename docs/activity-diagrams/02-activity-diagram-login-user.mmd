@@ -1,0 +1,35 @@
+﻿flowchart LR
+    subgraph USER
+        direction TB
+        A((Mulai)) --> B[User membuka halaman login]
+        B --> C[User mengisi email dan password]
+        C --> D[User klik Login]
+        K[User masuk dashboard]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        E[Sistem menampilkan halaman login]
+        F[Sistem melakukan validasi login]
+        G{Apakah login valid?}
+        H[Pesan error email atau password salah]
+        J[Sistem menampilkan dashboard user]
+    end
+
+    subgraph DATABASE
+        direction TB
+        I[(Memeriksa data user)]
+        L[(Mengirim data user ke sistem)]
+    end
+
+    B --> E
+    D --> F
+    F --> I
+    I --> G
+    G -- Tidak --> H
+    H --> C
+    G -- Ya --> L
+    L --> J
+    J --> K
+    K --> Z

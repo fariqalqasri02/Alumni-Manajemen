@@ -43,7 +43,7 @@ class ReportController extends Controller
 
     protected function data(): array
     {
-        $users = User::latest()->get();
+        $users = User::where('role', 'user')->latest()->get();
         $jobs = JobVacancy::latest()->get();
         $events = CareerEvent::withCount('registrations')->orderBy('start_at')->get();
         $registrations = EventRegistration::with(['user', 'event'])->latest()->get();

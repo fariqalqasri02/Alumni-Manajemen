@@ -1,0 +1,110 @@
+classDiagram
+    class User {
+        +bigint id
+        +string name
+        +string email
+        +enum role
+        +enum user_type
+        +string nim
+        +string phone
+        +timestamp email_verified_at
+        +string password
+        +profile() HasOne
+        +createdJobs() HasMany
+        +createdEvents() HasMany
+        +eventRegistrations() HasMany
+        +tracerStudies() HasMany
+        +systemNotifications() HasMany
+        +isAdmin() bool
+    }
+
+    class UserProfile {
+        +bigint id
+        +bigint user_id
+        +text address
+        +smallint graduation_year
+        +string study_program
+        +text education_history
+        +text skills
+        +text work_experience
+        +string current_company
+        +string current_position
+        +string linkedin_url
+        +user() BelongsTo
+    }
+
+    class JobVacancy {
+        +bigint id
+        +string title
+        +string company
+        +string location
+        +enum employment_type
+        +decimal salary_min
+        +decimal salary_max
+        +date deadline
+        +boolean is_published
+        +text description
+        +text requirements
+        +string application_link
+        +bigint created_by
+        +creator() BelongsTo
+        +scopePublished() Builder
+    }
+
+    class CareerEvent {
+        +bigint id
+        +string title
+        +string event_type
+        +string location
+        +datetime start_at
+        +datetime end_at
+        +integer quota
+        +boolean is_published
+        +text description
+        +bigint created_by
+        +creator() BelongsTo
+        +registrations() HasMany
+        +scopePublished() Builder
+    }
+
+    class EventRegistration {
+        +bigint id
+        +bigint career_event_id
+        +bigint user_id
+        +enum status
+        +timestamp registered_at
+        +event() BelongsTo
+        +user() BelongsTo
+    }
+
+    class TracerStudy {
+        +bigint id
+        +bigint user_id
+        +enum employment_status
+        +string company_name
+        +string job_title
+        +tinyint relevance_level
+        +integer waiting_period_months
+        +decimal salary
+        +text feedback
+        +year survey_year
+        +user() BelongsTo
+    }
+
+    class SystemNotification {
+        +bigint id
+        +string title
+        +text message
+        +enum type
+        +bigint user_id
+        +timestamp published_at
+        +user() BelongsTo
+    }
+
+    User "1" --> "0..1" UserProfile : memiliki
+    User "1" --> "0..*" JobVacancy : membuat
+    User "1" --> "0..*" CareerEvent : membuat
+    User "1" --> "0..*" EventRegistration : mendaftar
+    User "1" --> "0..*" TracerStudy : mengisi
+    User "1" --> "0..*" SystemNotification : menerima
+    CareerEvent "1" --> "0..*" EventRegistration : memiliki

@@ -1,0 +1,14 @@
+flowchart TB
+    Admin["Aktor: Admin"]
+    Login["Login"]
+    Dashboard["Dashboard admin"]
+    Access["Akses Admin"]
+
+    Admin --> Login --> Dashboard --> Access
+
+    Access --> Users["Kelola data alumni<br/>- Lihat daftar alumni<br/>- Cari alumni<br/>- Ubah role admin/user"]
+    Users --> Jobs["Kelola lowongan kerja<br/>- Tambah lowongan<br/>- Edit lowongan<br/>- Publish/draft lowongan<br/>- Hapus lowongan<br/>- Buat notifikasi lowongan"]
+    Jobs --> Events["Kelola kegiatan karier<br/>- Tambah kegiatan<br/>- Edit kegiatan<br/>- Publish/draft kegiatan<br/>- Hapus kegiatan<br/>- Buat notifikasi kegiatan"]
+    Events --> Tracer["Kelola tracer study<br/>- Lihat daftar tracer study<br/>- Lihat detail tracer study<br/>- Hapus data tracer study"]
+    Tracer --> Reports["Kelola laporan<br/>- Lihat ringkasan sistem<br/>- Lihat statistik tracer<br/>- Export PDF<br/>- Export Excel"]
+    Reports --> Logout["Logout"]

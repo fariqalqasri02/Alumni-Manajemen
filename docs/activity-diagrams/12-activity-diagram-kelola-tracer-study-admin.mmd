@@ -1,0 +1,44 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin membuka dashboard]
+        B --> C[Admin memilih menu Kelola Tracer Study]
+        F[Admin melihat daftar tracer study]
+        G{Pilih aksi?}
+        H[Admin melihat detail tracer study]
+        I[Admin hapus data tracer study]
+        O[Data tracer study berhasil dihapus]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem meminta data tracer study]
+        E[Sistem menampilkan daftar tracer study]
+        J[Sistem menampilkan detail tracer study]
+        K[Sistem menampilkan konfirmasi hapus]
+        N[Sistem menampilkan pesan berhasil]
+    end
+
+    subgraph DATABASE
+        direction TB
+        P[(Mengambil data tracer study)]
+        L[(Mengambil detail tracer study)]
+        M[(Menghapus data tracer study)]
+    end
+
+    C --> D
+    D --> P
+    P --> E
+    E --> F
+    F --> G
+    G -- Detail --> H
+    H --> L
+    L --> J
+    J --> Z
+    G -- Hapus --> I
+    I --> K
+    K --> M
+    M --> N
+    N --> O
+    O --> Z

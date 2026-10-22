@@ -1,0 +1,62 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin membuka dashboard]
+        B --> C[Admin memilih menu Kelola Kegiatan]
+        F[Admin melihat daftar kegiatan]
+        G{Pilih aksi?}
+        H[Admin tambah kegiatan]
+        I[Admin edit kegiatan]
+        J[Admin publish atau draft kegiatan]
+        K[Admin hapus kegiatan]
+        L[Admin melihat pendaftar kegiatan]
+        T[Data kegiatan berhasil diproses]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem meminta data kegiatan]
+        E[Sistem menampilkan daftar kegiatan]
+        M[Sistem melakukan validasi data]
+        N{Apakah data valid?}
+        O[Pesan error data tidak valid]
+        P[Sistem menampilkan konfirmasi hapus]
+        Q[Sistem menampilkan daftar pendaftar]
+        S[Sistem menampilkan pesan berhasil]
+    end
+
+    subgraph DATABASE
+        direction TB
+        U[(Mengambil data kegiatan)]
+        R[(Menyimpan atau memperbarui data kegiatan)]
+        V[(Menghapus data kegiatan)]
+        W[(Mengambil data pendaftar kegiatan)]
+    end
+
+    C --> D
+    D --> U
+    U --> E
+    E --> F
+    F --> G
+    G -- Tambah --> H
+    H --> M
+    G -- Edit --> I
+    I --> M
+    G -- Publish atau Draft --> J
+    J --> M
+    M --> N
+    N -- Tidak --> O
+    O --> G
+    N -- Ya --> R
+    R --> S
+    S --> T
+    T --> Z
+    G -- Hapus --> K
+    K --> P
+    P --> V
+    V --> S
+    G -- Lihat Pendaftar --> L
+    L --> W
+    W --> Q
+    Q --> Z

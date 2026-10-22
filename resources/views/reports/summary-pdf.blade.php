@@ -35,7 +35,7 @@
 
     <table class="summary">
         <tr>
-            <td><span class="label">Total Pengguna</span><span class="value">{{ $reportData['summary']['users'] }}</span></td>
+            <td><span class="label">Total Alumni</span><span class="value">{{ $reportData['summary']['users'] }}</span></td>
             <td><span class="label">Total Lowongan</span><span class="value">{{ $reportData['summary']['jobs'] }}</span></td>
             <td><span class="label">Total Kegiatan</span><span class="value">{{ $reportData['summary']['events'] }}</span></td>
             <td><span class="label">Pendaftaran</span><span class="value">{{ $reportData['summary']['registrations'] }}</span></td>
@@ -58,10 +58,10 @@
         </tbody>
     </table>
 
-    <h2>Daftar Pengguna</h2>
+    <h2>Daftar Alumni</h2>
     <table>
         <thead>
-            <tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th></tr>
+            <tr><th>Nama</th><th>Email</th><th>Role</th></tr>
         </thead>
         <tbody>
             @foreach ($reportData['users']->take(12) as $user)
@@ -69,7 +69,6 @@
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
                     <td>{{ $user->role }}</td>
-                    <td>{{ $user->user_type }}</td>
                 </tr>
             @endforeach
         </tbody>

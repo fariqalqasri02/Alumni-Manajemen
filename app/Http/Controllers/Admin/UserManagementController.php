@@ -29,10 +29,12 @@ class UserManagementController extends Controller
     {
         $validated = $request->validate([
             'role' => ['required', 'in:admin,user'],
-            'user_type' => ['required', 'in:mahasiswa,alumni'],
         ]);
 
-        $user->update($validated);
+        $user->update([
+            'role' => $validated['role'],
+            'user_type' => 'alumni',
+        ]);
 
         return redirect()->route('admin.users.index')->with('status', 'Hak akses pengguna berhasil diperbarui.');
     }

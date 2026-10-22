@@ -2,6 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Alpine.js Cloak Directive */
+[x-cloak] {
+    display: none !important;
+}
+
+/* Pure CSS Collapsible Sidebar (Instant, No DOM Overhead) */
+aside.sidebar-is-collapsed {
+    width: 5rem !important;
+}
+
+aside:not(.sidebar-is-collapsed) {
+    width: 16rem !important;
+}
+
+aside.sidebar-is-collapsed .sidebar-label,
+aside.sidebar-is-collapsed .sidebar-expanded-only {
+    display: none !important;
+}
+
+aside.sidebar-is-collapsed .sidebar-collapsed-only {
+    display: flex !important;
+}
+
+aside.sidebar-is-collapsed .sidebar-nav-link {
+    justify-content: center !important;
+    padding: 0.75rem !important;
+}
+
+aside.sidebar-is-collapsed .sidebar-header {
+    justify-content: center !important;
+}
+
+aside.sidebar-is-collapsed .sidebar-footer-link {
+    justify-content: center !important;
+}
+
+aside:not(.sidebar-is-collapsed) .sidebar-collapsed-only {
+    display: none !important;
+}
+
+/* Page Navigation Transition Animation (Setiap Berpindah Halaman) */
+@keyframes pageGlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-transition-anim {
+    animation: pageGlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Dashboard Welcome & Login Entrance Animation */
+@keyframes welcomePop {
+    0% {
+        opacity: 0;
+        transform: scale(0.98) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.dashboard-welcome-anim {
+    animation: welcomePop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -89,20 +161,20 @@
     }
 
     .panel {
-        @apply rounded-2xl border border-white/70 bg-white/95 shadow-sm shadow-slate-200/70 backdrop-blur;
-        animation: slideUp 0.6s ease-in-out;
+        @apply rounded-3xl border border-slate-100 bg-white shadow-sm shadow-slate-200/50 backdrop-blur;
+        animation: slideUp 0.5s ease-in-out;
     }
 
     .panel-interactive {
-        @apply transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/70;
+        @apply transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10;
     }
 
     .panel-soft {
-        @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+        @apply rounded-3xl border border-slate-100 bg-white p-5 shadow-sm;
     }
 
     .section-title {
-        @apply text-xl font-semibold text-slate-900 md:text-2xl;
+        @apply text-xl font-bold tracking-tight text-slate-900 md:text-2xl;
     }
 
     .section-copy {
@@ -110,45 +182,45 @@
     }
 
     .badge-soft {
-        @apply inline-flex items-center rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase text-cyan-700;
-        letter-spacing: 0.2em;
+        @apply inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#006CFF];
+        letter-spacing: 0.05em;
     }
 
     .badge-soft-dark {
-        @apply inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase text-cyan-200;
-        letter-spacing: 0.2em;
+        @apply inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold text-blue-200;
+        letter-spacing: 0.05em;
     }
 
     .eyebrow-chip {
-        @apply inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-4 py-2 text-sm text-cyan-800 shadow-sm shadow-cyan-100/70 backdrop-blur;
+        @apply inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 text-sm font-semibold text-[#006CFF] shadow-sm shadow-blue-100/70 backdrop-blur;
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center rounded-full bg-[#006CFF] px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-blue-500/25 transition duration-200 hover:bg-[#0056D2] hover:shadow-md hover:shadow-blue-500/30 focus:outline-none focus:ring-2 focus:ring-[#006CFF] focus:ring-offset-2;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition duration-200 hover:border-blue-300 hover:bg-blue-50/50 hover:text-[#006CFF] focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2;
     }
 
     .btn-danger {
-        @apply inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2;
     }
 
     .btn-pill-primary {
-        @apply inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center rounded-full bg-[#006CFF] px-6 py-3 text-sm font-bold text-white shadow-md shadow-blue-500/25 transition duration-200 hover:bg-[#0056D2] hover:shadow-lg hover:shadow-blue-500/35 focus:outline-none focus:ring-2 focus:ring-[#006CFF] focus:ring-offset-2;
     }
 
     .btn-pill-secondary {
-        @apply inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 shadow-sm transition duration-200 hover:border-blue-300 hover:bg-blue-50/60 hover:text-[#006CFF] focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2;
     }
 
     .btn-pill-light {
-        @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/30 focus:ring-offset-2 focus:ring-offset-slate-950;
+        @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/30 focus:ring-offset-2 focus:ring-offset-slate-950;
     }
 
     .btn-pill-contrast {
-        @apply inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950;
+        @apply inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-[#006CFF] shadow-lg shadow-blue-900/20 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2;
     }
 
     .field-label {
@@ -156,18 +228,37 @@
     }
 
     .field-input {
-        @apply mt-1 block w-full rounded-xl border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-cyan-500 focus:ring-cyan-500;
+        @apply mt-1 block w-full rounded-2xl border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-[#006CFF] focus:ring-[#006CFF];
     }
 
     .auth-shell {
         @apply min-h-screen px-4 py-8 sm:px-6 lg:px-8;
+        background:
+            radial-gradient(circle at 15% 15%, rgba(0, 108, 255, 0.08), transparent 40%),
+            radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.1), transparent 40%),
+            linear-gradient(135deg, #eaf0f8 0%, #f4f7fb 50%, #e6eff9 100%);
+    }
+
+    .auth-slider-wrapper {
+        box-shadow:
+            0 25px 60px -15px rgba(3, 20, 53, 0.12),
+            0 10px 25px -5px rgba(3, 20, 53, 0.06),
+            0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    }
+
+    .auth-sliding-overlay {
+        background-color: #031525 !important;
         background-image:
-            radial-gradient(circle at top, rgba(8, 145, 178, 0.2), transparent 35%),
-            linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+            radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.3), transparent 45%),
+            radial-gradient(circle at 80% 80%, rgba(0, 108, 255, 0.38), transparent 50%),
+            linear-gradient(145deg, #021220 0%, #062842 50%, #020c16 100%) !important;
+        box-shadow:
+            0 25px 50px -12px rgba(2, 16, 28, 0.6),
+            0 0 0 1px rgba(255, 255, 255, 0.12) inset !important;
     }
 
     .auth-card {
-        @apply w-full overflow-hidden rounded-3xl border border-white/10 bg-white/95 p-6 shadow-2xl shadow-slate-950/20 backdrop-blur sm:max-w-lg sm:p-8;
+        @apply w-full overflow-hidden rounded-3xl border border-white/40 bg-white/95 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur sm:max-w-lg sm:p-8;
     }
 
     .hero-grid {
@@ -199,13 +290,73 @@
     }
 
     .dashboard-link-card {
-        @apply block rounded-3xl border border-slate-200 bg-slate-50 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:bg-white hover:shadow-lg hover:shadow-cyan-100/40;
+        @apply block rounded-3xl border border-slate-100 bg-slate-50/70 p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-lg hover:shadow-blue-500/10;
+    }
+
+    /* Gojek Super-App UI Tokens & Components (Blue Edition) */
+    .gojek-card {
+        @apply rounded-3xl border border-slate-100 bg-white p-5 shadow-sm shadow-slate-200/50 md:p-6 transition-all duration-200;
+    }
+
+    .gojek-card-interactive {
+        @apply hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10;
+    }
+
+    .gojek-profile-banner {
+        @apply relative overflow-hidden rounded-3xl border border-blue-400/30 p-6 text-white shadow-xl shadow-blue-500/20 md:p-8;
+        background: linear-gradient(135deg, #0056D2 0%, #006CFF 50%, #0284C7 100%);
+    }
+
+    .gojek-profile-banner::after {
+        content: '';
+        @apply absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl;
+    }
+
+    .gojek-service-grid {
+        @apply grid grid-cols-4 gap-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-8;
+    }
+
+    .gojek-service-item {
+        @apply flex flex-col items-center justify-center gap-2 rounded-2xl p-2 text-center transition-all duration-200 hover:-translate-y-1;
+    }
+
+    .gojek-service-item:hover .gojek-service-icon {
+        transform: scale(1.06);
+    }
+
+    .gojek-service-item:hover .gojek-service-label {
+        color: #006CFF;
+    }
+
+    .gojek-service-icon {
+        @apply flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl sm:rounded-3xl shadow-sm transition-transform duration-200;
+    }
+
+    .gojek-service-label {
+        @apply text-xs sm:text-sm font-bold text-slate-700 transition-colors;
+    }
+
+    .gojek-bottom-nav {
+        @apply fixed bottom-0 inset-x-0 z-50 flex items-center justify-around border-t border-slate-200/80 bg-white/95 px-2 py-2 backdrop-blur-md shadow-2xl sm:hidden;
+    }
+
+    .gojek-bottom-nav-item {
+        @apply flex flex-col items-center gap-1 text-[11px] font-semibold text-slate-500 transition-colors py-1 px-2 rounded-xl;
+    }
+
+    .gojek-bottom-nav-item.active {
+        @apply text-[#006CFF] font-bold bg-blue-50;
+    }
+
+    .gojek-search-pill {
+        @apply flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-3 shadow-sm transition-all focus-within:border-[#006CFF] focus-within:ring-2 focus-within:ring-blue-100;
     }
 
     .reveal {
         opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
+        transform: translateY(10px);
+        transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
     }
 
     .reveal.is-visible {
@@ -214,11 +365,411 @@
     }
 
     .landing-page {
-        background-color: #f5f7fb;
+        background-color: #ffffff;
+    }
+
+    .landing-navbar {
+        background-color: #05263f;
+    }
+
+    .landing-saintek-page {
+        background-color: #ffffff;
+    }
+
+    .landing-saintek-navbar {
+        background:
+            linear-gradient(180deg, rgba(4, 30, 50, 0.96) 0%, rgba(6, 44, 72, 0.92) 100%);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 30px rgba(2, 16, 28, 0.25);
+    }
+
+    .landing-navbar-link {
+        @apply rounded-full px-3.5 py-1.5 text-sm font-semibold text-white/85 transition duration-200 hover:bg-white/10 hover:text-white;
+    }
+
+    .landing-saintek-hero {
+        @apply relative overflow-hidden;
+    }
+
+    .landing-saintek-hero-bg {
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .parallax-layer {
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .parallax-mouse-layer {
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transform: translate3d(var(--mouse-tx, 0px), var(--mouse-ty, 0px), 0);
+        will-change: transform;
+    }
+
+    [data-parallax-speed] {
+        will-change: transform;
+        transition: transform 0.1s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .parallax-layer,
+        .parallax-mouse-layer,
+        .landing-saintek-hero-bg,
+        [data-parallax-speed] {
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
+    .landing-saintek-hero-overlay {
+        @apply absolute inset-0 pointer-events-none;
+        background:
+            linear-gradient(90deg, rgba(3, 22, 38, 0.84) 0%, rgba(3, 22, 38, 0.58) 42%, rgba(3, 22, 38, 0.18) 75%, rgba(3, 22, 38, 0.06) 100%),
+            linear-gradient(180deg, rgba(3, 22, 38, 0.4) 0%, transparent 28%, rgba(3, 22, 38, 0.5) 100%);
+    }
+
+    .landing-saintek-subtitle {
+        @apply text-base font-bold uppercase tracking-[0.18em] text-blue-200 sm:text-lg;
+    }
+
+    .landing-saintek-outline {
+        @apply border-4 border-white px-6 py-3 shadow-2xl shadow-slate-900/25;
+        background-color: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        text-shadow: 0 8px 16px rgba(15, 23, 42, 0.28);
+    }
+
+    .landing-saintek-primary-btn {
+        @apply inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#006CFF] shadow-lg shadow-blue-900/20 transition hover:bg-blue-50 hover:shadow-xl hover:-translate-y-0.5;
+    }
+
+    .landing-saintek-secondary-inline {
+        @apply inline-flex items-center justify-center rounded-full border-2 border-[#006CFF] bg-white px-7 py-3.5 text-sm font-bold text-[#006CFF] shadow-sm transition hover:bg-blue-50 hover:-translate-y-0.5;
+    }
+
+    .landing-saintek-stat-card {
+        @apply rounded-[28px] border border-white/15 p-5 shadow-lg shadow-slate-900/10;
+        background-color: rgba(6, 24, 79, 0.35);
+        backdrop-filter: blur(10px);
+    }
+
+    /* ==========================================================================
+       Sticky Roll Scroll Effects (Curtain Roll + Stacking Cards)
+       ========================================================================== */
+    .landing-hero-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        min-height: calc(100vh - 72px);
+        will-change: transform, opacity;
+    }
+
+    .landing-hero-content {
+        transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+        will-change: transform, opacity;
+    }
+
+    .landing-roll-curtain {
+        position: relative;
+        z-index: 20;
+        background-color: #ffffff;
+        border-top-left-radius: 36px;
+        border-top-right-radius: 36px;
+        box-shadow: 0 -25px 60px rgba(3, 22, 38, 0.28);
+        border-top: 1px solid rgba(255, 255, 255, 0.75);
+        margin-top: -30px;
+    }
+
+    @media (min-width: 640px) {
+        .landing-roll-curtain {
+            border-top-left-radius: 52px;
+            border-top-right-radius: 52px;
+            margin-top: -44px;
+        }
+    }
+
+    .landing-stack-card {
+        position: sticky;
+        border-radius: 28px;
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+        margin-bottom: 2rem;
+    }
+
+    .landing-stack-card:hover {
+        box-shadow: 0 24px 50px -10px rgba(0, 108, 255, 0.16), 0 0 0 1px rgba(0, 108, 255, 0.2) inset;
+    }
+
+    .landing-saintek-visual-card {
+        @apply relative w-full rounded-[36px] border border-white/25 p-5 shadow-2xl shadow-slate-900/15;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .landing-saintek-photo-frame {
+        @apply overflow-hidden rounded-[30px] border border-white/20;
+        min-height: 360px;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    .landing-saintek-photo-placeholder {
+        @apply relative overflow-hidden rounded-[30px] border border-white/20 bg-white/95 p-6;
+        min-height: 360px;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    .landing-saintek-photo-placeholder-grid {
+        @apply absolute inset-0 opacity-70;
         background-image:
-            radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 30%),
-            radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 24%),
-            linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            linear-gradient(rgba(48, 92, 222, 0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(48, 92, 222, 0.06) 1px, transparent 1px);
+        background-size: 30px 30px;
+    }
+
+    .landing-saintek-photo-placeholder-card {
+        @apply relative z-10 mt-14 flex items-center gap-5 rounded-[30px] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/70;
+    }
+
+    .landing-saintek-placeholder-badge {
+        @apply absolute bottom-5 right-5 rounded-full bg-[#305CDE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white;
+    }
+
+    .landing-saintek-service-panel {
+        @apply relative z-10 mt-5 grid gap-3;
+    }
+
+    .landing-saintek-service-item {
+        @apply rounded-[24px] border border-white/20 bg-white/90 p-5 shadow-lg shadow-slate-200/60;
+    }
+
+    .landing-saintek-section {
+        @apply relative overflow-hidden;
+    }
+
+    .landing-saintek-reason-card {
+        @apply flex items-start gap-4 rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60;
+    }
+
+    .landing-saintek-reason-dot {
+        @apply mt-1 h-3.5 w-3.5 rounded-full bg-[#305CDE] shadow-lg shadow-blue-200/70;
+        flex-shrink: 0;
+    }
+
+    .landing-saintek-alumni-section {
+        background:
+            linear-gradient(180deg, #ffffff 0%, #eef7ff 100%);
+    }
+
+    .landing-saintek-number-card {
+        @apply border border-slate-200 bg-white p-5 shadow-lg shadow-blue-100/50;
+        border-radius: 24px;
+    }
+
+    @keyframes alumniRunningMarquee {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(calc(-100% - 1.5rem));
+        }
+    }
+
+    .alumni-marquee-container {
+        user-select: none;
+    }
+
+    .alumni-marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 1.5rem;
+    }
+
+    .alumni-marquee-group {
+        display: flex;
+        flex-shrink: 0;
+        gap: 1.5rem;
+        animation: alumniRunningMarquee 42s linear infinite;
+        will-change: transform;
+    }
+
+    .alumni-marquee-container:hover .alumni-marquee-group,
+    .alumni-marquee-container.is-paused .alumni-marquee-group {
+        animation-play-state: paused;
+    }
+
+    .alumni-scroll-container {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 108, 255, 0.3) rgba(241, 245, 249, 0.8);
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .alumni-scroll-container::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .alumni-scroll-container::-webkit-scrollbar-track {
+        background: rgba(241, 245, 249, 0.8);
+        border-radius: 999px;
+    }
+
+    .alumni-scroll-container::-webkit-scrollbar-thumb {
+        background: rgba(0, 108, 255, 0.28);
+        border-radius: 999px;
+    }
+
+    .alumni-scroll-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 108, 255, 0.55);
+    }
+
+    .landing-saintek-person-card {
+        @apply text-center;
+    }
+
+    .landing-saintek-person-photo {
+        @apply mx-auto flex h-44 w-44 items-center justify-center overflow-hidden text-4xl font-black text-white shadow-xl shadow-slate-200;
+        border-radius: 999px;
+    }
+
+    .landing-saintek-person-photo img,
+    .landing-saintek-bio-photo img {
+        @apply h-full w-full object-cover;
+    }
+
+    .landing-saintek-person-photo span {
+        text-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .landing-saintek-person-photo-blue {
+        background: linear-gradient(135deg, #2563eb 0%, #7dd3fc 100%);
+    }
+
+    .landing-saintek-person-photo-cyan {
+        background: linear-gradient(135deg, #0891b2 0%, #a5f3fc 100%);
+    }
+
+    .landing-saintek-person-photo-indigo {
+        background: linear-gradient(135deg, #4f46e5 0%, #a5b4fc 100%);
+    }
+
+    .landing-saintek-person-photo-violet {
+        background: linear-gradient(135deg, #7c3aed 0%, #ddd6fe 100%);
+    }
+
+    .landing-saintek-person-photo-emerald {
+        background: linear-gradient(135deg, #059669 0%, #a7f3d0 100%);
+    }
+
+    .landing-saintek-person-photo-teal {
+        background: linear-gradient(135deg, #0f766e 0%, #99f6e4 100%);
+    }
+
+    .landing-saintek-person-photo-amber {
+        background: linear-gradient(135deg, #d97706 0%, #fde68a 100%);
+    }
+
+    .landing-saintek-person-photo-orange {
+        background: linear-gradient(135deg, #ea580c 0%, #fed7aa 100%);
+    }
+
+    .landing-saintek-bio-btn {
+        @apply mt-6 inline-flex items-center justify-center border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-[#305CDE] transition hover:border-[#305CDE]/30 hover:bg-blue-50;
+        border-radius: 6px;
+    }
+
+    .landing-saintek-bio-panel {
+        @apply relative mt-16 overflow-hidden border border-slate-200 bg-white shadow-2xl shadow-slate-200/70;
+        border-radius: 28px;
+    }
+
+    .landing-saintek-bio-close {
+        @apply absolute right-5 top-5 z-20 inline-flex items-center justify-center border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20;
+        border-radius: 999px;
+    }
+
+    .landing-saintek-bio-hero {
+        @apply relative flex min-h-[360px] flex-col items-center justify-center px-6 py-14 text-center;
+        background:
+            radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.14), transparent 22%),
+            linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.92) 100%);
+    }
+
+    .landing-saintek-bio-photo {
+        @apply flex h-32 w-32 items-center justify-center text-3xl font-black text-white shadow-2xl shadow-slate-950/30;
+        border-radius: 999px;
+    }
+
+    .landing-saintek-bio-content {
+        @apply grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_0.7fr] lg:p-10;
+    }
+
+    .landing-saintek-bio-facts {
+        @apply grid gap-4;
+    }
+
+    .landing-saintek-bio-facts > div {
+        @apply border border-slate-200 bg-slate-50 p-5;
+        border-radius: 20px;
+    }
+
+    .landing-saintek-soft-section {
+        background-color: #eff7ff;
+    }
+
+    .landing-saintek-accordion-card {
+        @apply rounded-[36px] border border-[#8fc6ff] bg-white p-5 shadow-2xl shadow-blue-100/60 sm:p-7;
+    }
+
+    .landing-saintek-accordion-item {
+        @apply border-b border-slate-100 py-4;
+    }
+
+    .landing-saintek-accordion-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .landing-saintek-accordion-item summary {
+        @apply flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-slate-800;
+    }
+
+    .landing-saintek-accordion-item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .landing-saintek-accordion-icon {
+        @apply text-3xl font-light text-[#5aa8ff];
+        line-height: 1;
+    }
+
+    .landing-saintek-accordion-body {
+        @apply pt-4 text-sm leading-8 text-slate-600 sm:text-base;
+    }
+
+    .landing-saintek-content-card {
+        @apply rounded-[32px] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8;
+    }
+
+    .landing-saintek-list-card {
+        @apply rounded-[26px] border border-slate-200 bg-slate-50 p-5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg hover:shadow-slate-200/60;
+    }
+
+    .landing-saintek-empty-card {
+        @apply rounded-[26px] border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-500;
+    }
+
+    .landing-saintek-footer-section {
+        background-color: #dff1ff;
     }
 
     .landing-main-grid {
@@ -299,6 +850,118 @@
         letter-spacing: 0.2em;
     }
 
+    .admin-shell {
+        @apply min-h-screen bg-slate-100 text-slate-900;
+        background-image:
+            radial-gradient(circle at top left, rgba(14, 165, 233, 0.08), transparent 24%),
+            linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    }
+
+    .admin-dashboard-grid {
+        display: grid;
+        min-height: 100vh;
+    }
+
+    .admin-sidebar {
+        @apply border-r px-5 py-6 backdrop-blur;
+        border-color: rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, #0050C7 0%, #006CFF 100%);
+    }
+
+    .admin-brand {
+        @apply rounded-3xl p-5;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .admin-nav-link {
+        @apply flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 hover:text-white;
+        opacity: 0.82;
+    }
+
+    .admin-nav-link-active {
+        @apply text-white shadow-lg hover:text-white;
+        background-color: rgba(15, 23, 42, 0.24);
+        opacity: 1;
+    }
+
+    .admin-main {
+        @apply flex min-w-0 flex-col;
+    }
+
+    .admin-topbar {
+        @apply border-b border-slate-200 bg-white/70 px-6 py-5 backdrop-blur md:px-8;
+    }
+
+    .admin-search {
+        @apply hidden items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-400 shadow-sm lg:flex;
+    }
+
+    .admin-content {
+        @apply space-y-6 px-6 py-6 md:px-8;
+    }
+
+    .admin-kpi-card {
+        @apply rounded-[30px] border border-white/70 bg-white p-5 shadow-sm shadow-slate-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/80;
+    }
+
+    .admin-kpi-icon {
+        @apply inline-flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-bold;
+    }
+
+    .admin-panel {
+        @apply rounded-[30px] border border-white/70 bg-white shadow-sm shadow-slate-200/70;
+    }
+
+    .admin-panel-body {
+        @apply p-6;
+    }
+
+    .admin-table {
+        @apply min-w-full text-sm;
+    }
+
+    .admin-table thead th {
+        @apply px-6 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400;
+    }
+
+    .admin-table tbody td {
+        @apply px-6 py-4 align-top text-slate-600;
+    }
+
+    .admin-status-pill {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+    }
+
+    .admin-status-approved {
+        @apply bg-emerald-100 text-emerald-700;
+    }
+
+    .admin-status-pending {
+        @apply bg-amber-100 text-amber-700;
+    }
+
+    .admin-status-rejected {
+        @apply bg-rose-100 text-rose-700;
+    }
+
+    .admin-status-default {
+        @apply bg-slate-100 text-slate-700;
+    }
+
+    .admin-insight-card {
+        @apply rounded-[26px] border border-slate-200 bg-slate-50 p-5 transition duration-300 hover:border-cyan-200 hover:bg-white;
+    }
+
+    .admin-note-card {
+        @apply overflow-hidden rounded-[30px] border border-cyan-100 p-6 shadow-sm shadow-cyan-100/40;
+        background-image: linear-gradient(135deg, #ffffff 0%, #ecfeff 100%);
+    }
+
+    .dashboard-progress-fill {
+        background-image: linear-gradient(90deg, #06b6d4 0%, #38bdf8 100%);
+    }
+
     @media (min-width: 1024px) {
         .landing-main-grid {
             grid-template-columns: 1.08fr 0.92fr;
@@ -311,6 +974,10 @@
 
         .auth-content-grid {
             grid-template-columns: 1.1fr 0.9fr;
+        }
+
+        .admin-dashboard-grid {
+            grid-template-columns: 260px minmax(0, 1fr);
         }
     }
 

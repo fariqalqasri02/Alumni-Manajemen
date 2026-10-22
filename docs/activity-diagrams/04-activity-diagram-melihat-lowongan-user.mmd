@@ -1,0 +1,42 @@
+﻿flowchart LR
+    subgraph USER
+        direction TB
+        A((Mulai)) --> B[User membuka dashboard]
+        B --> C[User memilih menu Lowongan]
+        F[User melihat daftar lowongan]
+        G{Pilih aksi?}
+        H[User mencari atau filter lowongan]
+        I[User memilih detail lowongan]
+        M[User melihat detail lowongan]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        D[Sistem meminta data lowongan]
+        E[Sistem menampilkan daftar lowongan]
+        J[Sistem memproses pencarian atau filter]
+        L[Sistem menampilkan detail lowongan]
+    end
+
+    subgraph DATABASE
+        direction TB
+        N[(Mengambil lowongan published)]
+        O[(Mengambil lowongan sesuai filter)]
+        K[(Mengambil detail lowongan)]
+    end
+
+    C --> D
+    D --> N
+    N --> E
+    E --> F
+    F --> G
+    G -- Cari atau Filter --> H
+    H --> J
+    J --> O
+    O --> E
+    G -- Detail --> I
+    I --> K
+    K --> L
+    L --> M
+    M --> Z

@@ -1,0 +1,35 @@
+﻿flowchart LR
+    subgraph ADMIN
+        direction TB
+        A((Mulai)) --> B[Admin membuka halaman login]
+        B --> C[Admin mengisi email dan password]
+        C --> D[Admin klik Login]
+        K[Admin masuk dashboard admin]
+        Z((Selesai))
+    end
+
+    subgraph SISTEM
+        direction TB
+        E[Sistem menampilkan halaman login]
+        F[Sistem melakukan validasi login admin]
+        G{Login valid dan role admin?}
+        H[Pesan error login]
+        J[Sistem menampilkan dashboard admin]
+    end
+
+    subgraph DATABASE
+        direction TB
+        I[(Memeriksa data admin)]
+        L[(Mengirim data dashboard admin)]
+    end
+
+    B --> E
+    D --> F
+    F --> I
+    I --> G
+    G -- Tidak --> H
+    H --> C
+    G -- Ya --> L
+    L --> J
+    J --> K
+    K --> Z
