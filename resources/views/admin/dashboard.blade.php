@@ -364,7 +364,7 @@
 
                 @if ($tracerStats->isNotEmpty())
                     <div class="mt-5 relative h-56 flex items-center justify-center">
-                        <canvas id="adminTracerChart"></canvas>
+                        <canvas id="adminTracerChart" data-chart='@json($tracerChartData)'></canvas>
                     </div>
 
                     <!-- Breakdown Badges -->
@@ -604,45 +604,6 @@
     </section>
 
     @if ($tracerStats->isNotEmpty())
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const adminTracerChartData = @json($tracerChartData);
-                const adminTracerCanvas = document.getElementById('adminTracerChart');
-
-                if (adminTracerCanvas) {
-                    new Chart(adminTracerCanvas, {
-                        type: 'doughnut',
-                        data: {
-                            labels: adminTracerChartData.labels,
-                            datasets: [{
-                                data: adminTracerChartData.values,
-                                backgroundColor: ['#006CFF', '#0284C7', '#38BDF8', '#818CF8', '#10B981'],
-                                borderWidth: 3,
-                                borderColor: '#ffffff',
-                                hoverOffset: 4,
-                            }],
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: {
-                                    display: false,
-                                },
-                                tooltip: {
-                                    backgroundColor: '#0f172a',
-                                    titleFont: { size: 12, weight: 'bold' },
-                                    bodyFont: { size: 12 },
-                                    padding: 10,
-                                    cornerRadius: 10,
-                                }
-                            },
-                            cutout: '72%',
-                        },
-                    });
-                }
-            });
-        </script>
+        @vite(['resources/js/admin-charts.js'])
     @endif
 </x-admin-layout>

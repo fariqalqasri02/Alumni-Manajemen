@@ -19,6 +19,14 @@
         </div>
     @endif
 
+    @if ($errors->any())
+        <div class="mb-5 rounded-2xl bg-rose-50 border border-rose-200/80 p-4 text-xs sm:text-sm text-rose-800 shadow-2xs">
+            @foreach ($errors->all() as $error)
+                <p class="font-bold">{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
     <!-- Top Metric Summary Cards -->
     <section class="grid gap-4 sm:grid-cols-3">
         <!-- 1. Total Pengguna -->

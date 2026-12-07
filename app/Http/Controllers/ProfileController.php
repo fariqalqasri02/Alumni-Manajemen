@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -83,23 +84,51 @@ class ProfileController extends Controller
             $user->avatar = $path;
             $user->save();
         }
-        // 2. If camera snapshot sent as base64
+        // 2. If camera snapshot sent as base64 (strict raster image whitelist + binary check)
         elseif ($cameraData = $request->input('avatar_camera')) {
-            if (preg_match('/^data:image\/(\w+);base64,/', $cameraData, $type)) {
-                $data = substr($cameraData, strpos($cameraData, ',') + 1);
-                $type = strtolower($type[1]);
-                $data = base64_decode($data);
-
-                if ($data !== false) {
-                    if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
-                        Storage::disk('public')->delete($user->avatar);
-                    }
-                    $filename = 'avatars/' . uniqid('camera_', true) . '.' . ($type === 'jpeg' ? 'jpg' : $type);
-                    Storage::disk('public')->put($filename, $data);
-                    $user->avatar = $filename;
-                    $user->save();
-                }
+            if (! preg_match('/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+\/=]+)$/', $cameraData, $matches)) {
+                throw ValidationException::withMessages([
+                    'avatar_camera' => 'Format foto kamera tidak valid. Hanya gambar JPG, PNG, atau WebP yang diizinkan.',
+                ]);
             }
+
+            $declaredType = strtolower($matches[1]);
+            $data = base64_decode($matches[2], true);
+
+            if ($data === false || strlen($data) > 5 * 1024 * 1024) {
+                throw ValidationException::withMessages([
+                    'avatar_camera' => 'Data foto kamera tidak valid atau melebihi batas maksimal 5MB.',
+                ]);
+            }
+
+            $imageInfo = @getimagesizefromstring($data);
+            $mimeToExtension = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp',
+            ];
+
+            if (! is_array($imageInfo) || ! isset($imageInfo['mime']) || ! array_key_exists($imageInfo['mime'], $mimeToExtension)) {
+                throw ValidationException::withMessages([
+                    'avatar_camera' => 'File foto kamera bukan gambar yang valid.',
+                ]);
+            }
+
+            $extension = $mimeToExtension[$imageInfo['mime']];
+            if ($declaredType === 'png' && $extension !== 'png'
+                || $declaredType === 'webp' && $extension !== 'webp'
+                || in_array($declaredType, ['jpeg', 'jpg'], true) && $extension !== 'jpg') {
+                // Keep canonical extension matching the verified binary MIME type
+            }
+
+            if ($user->avatar && Storage::disk('public')->exists($user->avatar)) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+
+            $filename = 'avatars/' . uniqid('camera_', true) . '.' . $extension;
+            Storage::disk('public')->put($filename, $data);
+            $user->avatar = $filename;
+            $user->save();
         }
 
         return Redirect::route('profile.edit')->with('status', 'avatar-updated');

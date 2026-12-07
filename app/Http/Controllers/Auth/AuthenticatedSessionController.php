@@ -60,9 +60,35 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         if ($request->filled('redirect_to')) {
-            return redirect($request->input('redirect_to'));
+            $target = (string) $request->input('redirect_to');
+            if ($this->isSafeRedirectUrl($target, $request)) {
+                return redirect($target);
+            }
         }
 
         return redirect('/');
+    }
+
+    protected function isSafeRedirectUrl(string $target, Request $request): bool
+    {
+        if (preg_match('/[\r\n\\\\]/', $target)) {
+            return false;
+        }
+
+        if (str_starts_with($target, '/') && ! str_starts_with($target, '//')) {
+            return true;
+        }
+
+        $parsed = parse_url($target);
+        if (! is_array($parsed) || isset($parsed['user']) || isset($parsed['pass'])) {
+            return false;
+        }
+
+        $scheme = strtolower($parsed['scheme'] ?? '');
+        $host = strtolower($parsed['host'] ?? '');
+
+        return in_array($scheme, ['http', 'https'], true)
+            && $host !== ''
+            && $host === strtolower($request->getHost());
     }
 }

@@ -165,12 +165,25 @@
                         &larr; Lihat Kegiatan Lainnya
                     </a>
                     <div class="w-full sm:w-auto">
+                        @php
+                            $isQuotaFull = $careerEvent->quota !== null && $careerEvent->registrations()->count() >= $careerEvent->quota;
+                        @endphp
                         @if ($careerEvent->isExpired())
                             <div class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-500 cursor-not-allowed">
                                 <span>🔒</span>
                                 <span>Pendaftaran Ditutup (Kegiatan Telah Berakhir)</span>
                             </div>
-                        @elseif (! $registration)
+                        @elseif ($registration)
+                            <div class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-700 shadow-sm">
+                                <span>✓</span>
+                                <span>Anda Sudah Terdaftar ({{ ucfirst($registration->status) }})</span>
+                            </div>
+                        @elseif ($isQuotaFull)
+                            <div class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-5 py-2.5 text-xs sm:text-sm font-semibold text-amber-700 cursor-not-allowed">
+                                <span>🔒</span>
+                                <span>Kuota Peserta Sudah Penuh</span>
+                            </div>
+                        @else
                             <form method="POST" action="{{ route('events.register', $careerEvent) }}">
                                 @csrf
                                 <button type="submit" class="btn-pill-primary w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer">
@@ -178,11 +191,6 @@
                                     <span>&rarr;</span>
                                 </button>
                             </form>
-                        @else
-                            <div class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-700 shadow-sm">
-                                <span>✓</span>
-                                <span>Anda Sudah Terdaftar ({{ ucfirst($registration->status) }})</span>
-                            </div>
                         @endif
                     </div>
                 </div>

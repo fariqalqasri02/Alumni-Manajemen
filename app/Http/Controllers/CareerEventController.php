@@ -8,6 +8,7 @@ use App\Models\SystemNotification;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CareerEventController extends Controller
 {
@@ -126,6 +127,8 @@ class CareerEventController extends Controller
 
     public function register(CareerEvent $careerEvent): RedirectResponse
     {
+        abort_if(! $careerEvent->is_published && ! request()->user()?->isAdmin(), 404);
+
         if ($careerEvent->isExpired()) {
             return redirect()->route('events.index')
                 ->with('error', 'Pendaftaran gagal: Kegiatan ini telah melewati jadwal yang ditentukan dan telah berakhir.');
@@ -133,10 +136,35 @@ class CareerEventController extends Controller
 
         $user = request()->user();
 
-        EventRegistration::firstOrCreate(
-            ['career_event_id' => $careerEvent->id, 'user_id' => $user->id],
-            ['registered_at' => now(), 'status' => 'registered']
-        );
+        $registered = DB::transaction(function () use ($careerEvent, $user) {
+            $event = CareerEvent::whereKey($careerEvent->id)->lockForUpdate()->firstOrFail();
+
+            $existing = EventRegistration::where('career_event_id', $event->id)
+                ->where('user_id', $user->id)
+                ->first();
+
+            if ($existing) {
+                return true;
+            }
+
+            if ($event->quota !== null && $event->registrations()->count() >= $event->quota) {
+                return false;
+            }
+
+            EventRegistration::create([
+                'career_event_id' => $event->id,
+                'user_id' => $user->id,
+                'registered_at' => now(),
+                'status' => 'registered',
+            ]);
+
+            return true;
+        });
+
+        if (! $registered) {
+            return redirect()->route('events.show', $careerEvent)
+                ->with('error', 'Pendaftaran gagal: Kuota peserta untuk kegiatan ini sudah penuh.');
+        }
 
         return redirect()->route('events.show', $careerEvent)->with('status', 'Pendaftaran kegiatan berhasil.');
     }

@@ -4,7 +4,11 @@
     </thead>
     <tbody>
         @foreach ($reportData['users'] as $user)
-            <tr><td>{{ $user->name }}</td><td>{{ $user->email }}</td><td>{{ $user->role }}</td></tr>
+            <tr>
+                <td>{{ \App\Http\Controllers\Admin\ReportController::sanitizeSpreadsheetCell($user->name) }}</td>
+                <td>{{ \App\Http\Controllers\Admin\ReportController::sanitizeSpreadsheetCell($user->email) }}</td>
+                <td>{{ \App\Http\Controllers\Admin\ReportController::sanitizeSpreadsheetCell($user->role) }}</td>
+            </tr>
         @endforeach
     </tbody>
 </table>

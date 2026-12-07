@@ -36,9 +36,20 @@ class ReportController extends Controller
         $content = view('reports.summary-excel', compact('reportData'))->render();
 
         return response($content, 200, [
-            'Content-Type' => 'application/vnd.ms-excel',
+            'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="laporan-sistem-alumni.xls"',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
+    }
+
+    public static function sanitizeSpreadsheetCell(?string $value): string
+    {
+        $text = (string) ($value ?? '');
+        if ($text !== '' && preg_match('/^\s*[=+\-@\t\r\n]/', $text)) {
+            return "'" . $text;
+        }
+
+        return $text;
     }
 
     protected function data(): array

@@ -36,7 +36,7 @@ class ProfileUpdateRequest extends FormRequest
             'work_experience' => ['nullable', 'string'],
             'current_company' => ['nullable', 'string', 'max:255'],
             'current_position' => ['nullable', 'string', 'max:255'],
-            'linkedin_url' => ['nullable', 'url', 'max:255'],
+            'linkedin_url' => ['nullable', 'url:http,https', 'max:255'],
         ];
     }
 }

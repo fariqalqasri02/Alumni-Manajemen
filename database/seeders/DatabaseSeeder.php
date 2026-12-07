@@ -21,27 +21,29 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@alumni.test'],
-            [
+        $admin = User::firstOrNew(['email' => 'admin@alumni.test']);
+        if (! $admin->exists) {
+            $admin->forceFill([
                 'name' => 'Admin Alumni',
                 'role' => 'admin',
                 'user_type' => 'alumni',
                 'nim' => 'ADM001',
                 'password' => Hash::make('password'),
-            ]
-        );
+            ])->save();
+        } elseif (! $admin->isAdmin()) {
+            $admin->forceFill(['role' => 'admin'])->save();
+        }
 
-        $user = User::firstOrCreate(
-            ['email' => 'user@alumni.test'],
-            [
+        $user = User::firstOrNew(['email' => 'user@alumni.test']);
+        if (! $user->exists) {
+            $user->forceFill([
                 'name' => 'User Alumni',
                 'role' => 'user',
                 'user_type' => 'alumni',
                 'nim' => '202012345',
                 'password' => Hash::make('password'),
-            ]
-        );
+            ])->save();
+        }
 
         UserProfile::firstOrCreate(
             ['user_id' => $admin->id],

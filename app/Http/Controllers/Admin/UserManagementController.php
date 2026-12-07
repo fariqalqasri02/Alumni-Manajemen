@@ -14,9 +14,11 @@ class UserManagementController extends Controller
     {
         $users = User::with('profile')
             ->when($request->string('search')->toString(), function ($query, $search) {
-                $query->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('nim', 'like', "%{$search}%");
+                $query->where(function ($builder) use ($search) {
+                    $builder->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('nim', 'like', "%{$search}%");
+                });
             })
             ->latest()
             ->paginate(12)
@@ -31,10 +33,15 @@ class UserManagementController extends Controller
             'role' => ['required', 'in:admin,user'],
         ]);
 
-        $user->update([
+        if ($user->id === $request->user()->id && $validated['role'] !== 'admin') {
+            return redirect()->route('admin.users.index')
+                ->withErrors(['role' => 'Anda tidak dapat menurunkan hak akses akun administrator yang sedang aktif digunakan.']);
+        }
+
+        $user->forceFill([
             'role' => $validated['role'],
             'user_type' => 'alumni',
-        ]);
+        ])->save();
 
         return redirect()->route('admin.users.index')->with('status', 'Hak akses pengguna berhasil diperbarui.');
     }

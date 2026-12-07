@@ -95,7 +95,7 @@
                     </div>
                 </div>
                 <div class="mt-5 relative h-64">
-                    <canvas id="tracerChart"></canvas>
+                    <canvas id="tracerChart" data-chart='@json($reportData['tracerDistribution'])'></canvas>
                 </div>
             </div>
         </div>
@@ -115,7 +115,7 @@
                     </div>
                 </div>
                 <div class="mt-5 relative h-64">
-                    <canvas id="eventChart"></canvas>
+                    <canvas id="eventChart" data-chart='@json($reportData['eventPerformance'])'></canvas>
                 </div>
             </div>
         </div>
@@ -242,75 +242,5 @@
         </div>
     </section>
 
-    <!-- Chart.js Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const tracerData = @json($reportData['tracerDistribution']);
-            const eventData = @json($reportData['eventPerformance']);
-
-            const tracerCanvas = document.getElementById('tracerChart');
-            if (tracerCanvas) {
-                new Chart(tracerCanvas, {
-                    type: 'bar',
-                    data: {
-                        labels: Object.keys(tracerData).map(k => k.replace('_', ' ').toUpperCase()),
-                        datasets: [{
-                            label: 'Jumlah Alumni',
-                            data: Object.values(tracerData),
-                            backgroundColor: '#006CFF',
-                            borderRadius: 12,
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                ticks: { precision: 0 }
-                            }
-                        }
-                    }
-                });
-            }
-
-            const eventCanvas = document.getElementById('eventChart');
-            if (eventCanvas) {
-                new Chart(eventCanvas, {
-                    type: 'line',
-                    data: {
-                        labels: eventData.map(item => item.title),
-                        datasets: [{
-                            label: 'Pendaftar',
-                            data: eventData.map(item => item.registrations),
-                            backgroundColor: 'rgba(0,108,255,0.12)',
-                            borderColor: '#006CFF',
-                            borderWidth: 2.5,
-                            tension: 0.35,
-                            fill: true,
-                            pointBackgroundColor: '#006CFF',
-                            pointRadius: 4,
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                ticks: { precision: 0 }
-                            }
-                        }
-                    }
-                });
-            }
-        });
-    </script>
+    @vite(['resources/js/admin-charts.js'])
 </x-admin-layout>

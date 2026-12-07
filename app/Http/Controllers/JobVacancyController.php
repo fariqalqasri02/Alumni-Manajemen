@@ -108,7 +108,7 @@ class JobVacancyController extends Controller
             'is_published' => ['nullable', 'boolean'],
             'description' => ['required', 'string'],
             'requirements' => ['nullable', 'string'],
-            'application_link' => ['nullable', 'url'],
+            'application_link' => ['nullable', 'url:http,https', 'max:2048'],
         ]);
 
         $validated['is_published'] = $request->boolean('is_published');
