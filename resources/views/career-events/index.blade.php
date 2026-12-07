@@ -42,7 +42,12 @@
                         <option value="upcoming" @selected(request('status') === 'upcoming')>Akan Datang (Belum Mulai)</option>
                         <option value="expired" @selected(request('status') === 'expired')>Selesai (Lewat Jadwal)</option>
                     </select>
-                    <button class="btn-primary">Saring</button>
+                    <div class="flex items-center gap-2">
+                        <button type="submit" class="btn-primary flex-1">Saring</button>
+                        @if (request('search') || request('status'))
+                            <a href="{{ route('admin.events.index') }}" class="btn-secondary px-4 py-2.5">Reset</a>
+                        @endif
+                    </div>
                 </form>
 
                 <div class="space-y-4">
@@ -99,7 +104,7 @@
                                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Total Pendaftar: {{ $event->registrations_count }} alumni</p>
                                 </div>
 
-                                <div class="flex gap-2 shrink-0">
+                                <div class="flex items-center gap-2 shrink-0 self-end lg:self-start">
                                     <a href="{{ route('admin.events.edit', $event) }}" class="btn-secondary">Edit</a>
                                     <form method="POST" action="{{ route('admin.events.destroy', $event) }}">
                                         @csrf
@@ -128,7 +133,7 @@
                     <h2 class="text-xl font-bold text-slate-900 tracking-tight">Agenda Kegiatan & Seminar Karier</h2>
                     <p class="text-xs sm:text-sm text-slate-500">Jadwal real-time kegiatan akademik, pelatihan profesional, dan bursa kerja alumni.</p>
                 </div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700">
+                <div class="self-start sm:self-auto inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700">
                     <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span>Jadwal Real-Time Aktif</span>
                 </div>
@@ -136,7 +141,7 @@
         </x-slot>
 
         <div class="py-6 sm:py-8">
-            <div class="mx-auto max-w-7xl space-y-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-7xl space-y-4 px-4 sm:px-6 lg:px-8">
 
                 <!-- Alert Success / Status -->
                 @if (session('status'))
@@ -182,7 +187,7 @@
                         <div class="flex items-center gap-2">
                             <button
                                 type="submit"
-                                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#006CFF] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#0056D2] transition cursor-pointer"
+                                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-2xl bg-[#006CFF] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#0056D2] transition cursor-pointer"
                             >
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                 <span>Cari Kegiatan</span>
@@ -314,7 +319,7 @@
                                 </div>
 
                                 <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 shrink-0 pt-2 sm:pt-0">
-                                    <a href="{{ route('events.show', $event) }}" class="btn-primary flex items-center gap-1.5 whitespace-nowrap">
+                                    <a href="{{ route('events.show', $event) }}" class="btn-primary w-full sm:w-auto flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <span>Lihat Detail</span>
                                         <span>&rarr;</span>
                                     </a>

@@ -174,14 +174,17 @@
         @endphp
 
         <div class="landing-page landing-saintek-page min-h-screen overflow-x-hidden">
-            <header class="landing-navbar landing-saintek-navbar sticky top-0 z-50">
-                <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
-                    <div class="flex items-center gap-4">
-                        <img src="{{ $facultyLogo }}" alt="Logo UIN Raden Intan Lampung" class="h-12 w-12 shrink-0 rounded-full bg-white/10 object-contain p-1.5 sm:h-14 sm:w-14">
-                        <div>
-                            <h1 class="whitespace-nowrap text-sm font-semibold text-white sm:text-base lg:text-lg">Fakultas Sains dan Teknologi UIN Raden Intan Lampung</h1>
+            <header x-data="{ mobileNavOpen: false }" class="landing-navbar landing-saintek-navbar sticky top-0 z-50">
+                <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
+                    <a href="#beranda" class="flex items-center gap-3 min-w-0">
+                        <img src="{{ $facultyLogo }}" alt="Logo UIN Raden Intan Lampung" class="h-10 w-10 shrink-0 rounded-full bg-white/10 object-contain p-1 sm:h-12 sm:w-12 sm:p-1.5">
+                        <div class="min-w-0">
+                            <h1 class="text-xs font-bold leading-snug text-white sm:text-base lg:text-lg line-clamp-2 sm:line-clamp-none">
+                                Fakultas Sains dan Teknologi <span class="hidden sm:inline">UIN Raden Intan Lampung</span>
+                                <span class="block text-[10px] font-semibold text-cyan-200 sm:hidden">UIN Raden Intan Lampung</span>
+                            </h1>
                         </div>
-                    </div>
+                    </a>
 
                     <nav class="hidden items-center gap-2 lg:flex">
                         <a href="#beranda" class="landing-navbar-link">Beranda</a>
@@ -193,10 +196,61 @@
                         <a href="#kontak" class="landing-navbar-link">Kontak</a>
                     </nav>
 
-                    <div class="hidden items-center gap-3 sm:flex">
-                        <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/20">Login</a>
-                        <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-2 text-sm font-bold text-[#05395c] shadow-sm transition hover:bg-cyan-50">Registrasi</a>
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        @auth
+                            <a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="inline-flex items-center justify-center rounded-full bg-white px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold text-[#05395c] shadow-sm transition hover:bg-cyan-50">
+                                Dashboard
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/20">
+                                Login
+                            </a>
+                            <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center justify-center rounded-full bg-white px-5 py-2 text-sm font-bold text-[#05395c] shadow-sm transition hover:bg-cyan-50">
+                                Registrasi
+                            </a>
+                        @endauth
+
+                        <button
+                            type="button"
+                            @click="mobileNavOpen = !mobileNavOpen"
+                            class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition"
+                            aria-label="Buka Navigasi"
+                            :aria-expanded="mobileNavOpen"
+                        >
+                            <svg x-show="!mobileNavOpen" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                            <svg x-show="mobileNavOpen" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
                     </div>
+                </div>
+
+                <!-- Mobile Navigation Dropdown -->
+                <div
+                    x-show="mobileNavOpen"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 -translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-150"
+                    x-transition:leave-start="opacity-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 -translate-y-2"
+                    @click.outside="mobileNavOpen = false"
+                    class="lg:hidden border-t border-white/10 bg-[#04233b]/98 px-4 py-4 space-y-3"
+                >
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <a href="#beranda" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10">Beranda</a>
+                        <a href="#profil" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10">Profil</a>
+                        <a href="#statistik" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10">Statistik</a>
+                        <a href="#jejak-alumni" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10">Jejak Alumni</a>
+                        <a href="#layanan" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10">Layanan</a>
+                        <a href="#karier" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10">Karier</a>
+                        <a href="#kontak" @click="mobileNavOpen = false" class="rounded-xl px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10 col-span-2">Kontak & Lokasi</a>
+                    </div>
+                    @guest
+                        <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+                            <a href="{{ route('login') }}" class="flex items-center justify-center rounded-xl border border-white/25 bg-white/10 py-2.5 text-xs font-bold text-white">Masuk</a>
+                            <a href="{{ route('register') }}" class="flex items-center justify-center rounded-xl bg-white py-2.5 text-xs font-bold text-[#05395c]">Registrasi</a>
+                        </div>
+                    @endguest
                 </div>
             </header>
 
@@ -214,20 +268,35 @@
                     <!-- Ambient Floating Parallax Glow Orb -->
                     <div class="pointer-events-none absolute -top-12 -left-12 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl" data-parallax-speed="0.25" aria-hidden="true"></div>
 
-                    <div class="landing-hero-content relative z-10 mx-auto flex min-h-[540px] max-w-7xl items-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+                    <div class="landing-hero-content relative z-10 mx-auto flex min-h-[500px] sm:min-h-[540px] max-w-7xl items-center px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
                         <div class="max-w-2xl lg:max-w-3xl" data-reveal data-parallax-speed="0.06">
-                            <h2 class="text-4xl font-extrabold uppercase leading-tight text-white drop-shadow-md sm:text-5xl lg:text-6xl">
+                            <h2 class="text-3xl font-extrabold uppercase leading-tight text-white drop-shadow-md sm:text-5xl lg:text-6xl">
                                 Koneksi Nyata,
                                 <br>Masa Depan Hebat
                             </h2>
 
-                            <div class="landing-saintek-outline mt-5 inline-flex items-center gap-3">
-                                <span class="text-4xl font-black uppercase text-white sm:text-6xl lg:text-7xl">Satu Sinergi</span>
+                            <div class="landing-saintek-outline mt-4 sm:mt-5 inline-flex items-center gap-3">
+                                <span class="text-3xl font-black uppercase text-white sm:text-6xl lg:text-7xl">Satu Sinergi</span>
                             </div>
 
-                            <p class="mt-7 max-w-2xl text-base leading-relaxed text-blue-50/95 drop-shadow sm:text-lg">
+                            <p class="mt-5 sm:mt-7 max-w-2xl text-sm sm:text-lg leading-relaxed text-blue-50/95 drop-shadow">
                                 Selamat datang di wadah kolaborasi alumni <strong>Fakultas Sains dan Teknologi UIN Raden Intan Lampung</strong>. Pererat jejaring profesional lintas angkatan, akses peluang karier terkurasi, dan berpartisipasi dalam pengisian Tracer Study untuk kemajuan almamater tercinta.
                             </p>
+
+                            <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                                @auth
+                                    <a href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="landing-saintek-primary-btn">
+                                        Buka Dashboard Portal &rarr;
+                                    </a>
+                                @else
+                                    <a href="{{ route('register') }}" class="landing-saintek-primary-btn">
+                                        Daftar Akun Alumni &rarr;
+                                    </a>
+                                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/15 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/25">
+                                        Masuk ke Portal
+                                    </a>
+                                @endauth
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -362,7 +431,7 @@
                                 @for ($i = 0; $i < 2; $i++)
                                     <div class="alumni-marquee-group" {{ $i === 1 ? 'aria-hidden="true"' : '' }}>
                                         @foreach ($showcaseProfiles as $profile)
-                                            <article class="alumni-card flex w-[340px] sm:w-[400px] flex-shrink-0 flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-md shadow-blue-500/5 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-500/10">
+                                            <article class="alumni-card flex w-[290px] sm:w-[390px] flex-shrink-0 flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-md shadow-blue-500/5 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-500/10">
                                                 <div>
                                                     <!-- Profile Header: Avatar + Name + Role + Prodi -->
                                                     <div class="flex items-center gap-3.5">
@@ -449,12 +518,12 @@
                         </div>
 
                         <section id="profile-bio-panel" class="landing-saintek-bio-panel hidden" aria-live="polite">
-                            <button type="button" class="landing-saintek-bio-close" data-bio-close aria-label="Tutup bio">Close</button>
+                            <button type="button" class="landing-saintek-bio-close" data-bio-close aria-label="Tutup bio">Tutup</button>
                             <div class="landing-saintek-bio-hero">
                                 <div class="landing-saintek-bio-photo landing-saintek-person-photo-blue" data-bio-photo>
                                     <img src="{{ $showcaseProfiles[0]['photo'] }}" alt="Foto dummy alumni" data-bio-image>
                                 </div>
-                                <p class="mt-8 text-4xl font-black text-white" data-bio-name>Alumni Sistem Informasi</p>
+                                <p class="mt-6 sm:mt-8 text-2xl sm:text-4xl font-black text-white" data-bio-name>Alumni Sistem Informasi</p>
                                 <p class="mt-4 text-lg font-semibold text-white/90" data-bio-role>Software Engineer</p>
                                 <p class="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-white/80" data-bio-cohort>Sistem Informasi - 2020</p>
                                 <p class="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white/70" data-bio-location>Jakarta</p>
@@ -606,12 +675,12 @@
 
                         <div class="mt-10 grid gap-6 lg:grid-cols-2">
                             <div class="landing-saintek-content-card" data-reveal data-parallax-speed="0.04">
-                                <div class="flex items-center justify-between gap-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
                                     <div>
                                         <p class="meta-badge text-[#006CFF]">Lowongan</p>
-                                        <h4 class="mt-2 text-2xl font-semibold text-slate-900">Peluang karier untuk alumni</h4>
+                                        <h4 class="mt-2 text-xl sm:text-2xl font-semibold text-slate-900">Peluang karier untuk alumni</h4>
                                     </div>
-                                    <a href="{{ route('login') }}" class="text-sm font-semibold text-[#006CFF]">Masuk untuk melihat semua</a>
+                                    <a href="{{ route('login') }}" class="text-sm font-semibold text-[#006CFF] hover:underline self-start sm:self-auto">Masuk untuk melihat semua &rarr;</a>
                                 </div>
 
                                 <div class="mt-6 space-y-4">
@@ -630,12 +699,12 @@
                             </div>
 
                             <div class="landing-saintek-content-card" data-reveal data-parallax-speed="-0.02">
-                                <div class="flex items-center justify-between gap-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
                                     <div>
                                         <p class="meta-badge text-[#006CFF]">Agenda</p>
-                                        <h4 class="mt-2 text-2xl font-semibold text-slate-900">Kegiatan fakultas yang dapat diikuti</h4>
+                                        <h4 class="mt-2 text-xl sm:text-2xl font-semibold text-slate-900">Kegiatan fakultas yang dapat diikuti</h4>
                                     </div>
-                                    <a href="{{ route('login') }}" class="text-sm font-semibold text-[#006CFF]">Masuk untuk mendaftar</a>
+                                    <a href="{{ route('login') }}" class="text-sm font-semibold text-[#006CFF] hover:underline self-start sm:self-auto">Masuk untuk mendaftar &rarr;</a>
                                 </div>
 
                                 <div class="mt-6 space-y-4">

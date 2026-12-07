@@ -131,35 +131,40 @@
             </div>
         </x-slot>
 
-        <div class="py-8">
-            <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
-                <form method="GET" class="grid gap-3 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm md:grid-cols-4">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari jabatan, perusahaan, lokasi..." class="rounded-2xl border-slate-200 px-4 py-3 text-sm focus:border-[#006CFF] focus:ring-[#006CFF] md:col-span-2">
-                    <select name="employment_type" class="rounded-2xl border-slate-200 px-4 py-3 text-sm focus:border-[#006CFF] focus:ring-[#006CFF]">
+        <div class="py-6 sm:py-8">
+            <div class="mx-auto max-w-7xl space-y-5 sm:space-y-6 px-4 sm:px-6 lg:px-8">
+                <form method="GET" action="{{ route('jobs.index') }}" class="grid gap-3 rounded-3xl border border-slate-100 bg-white p-4 sm:p-5 shadow-sm md:grid-cols-4">
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari jabatan, perusahaan, lokasi..." class="rounded-2xl border-slate-200 px-4 py-2.5 sm:py-3 text-sm focus:border-[#006CFF] focus:ring-[#006CFF] md:col-span-2">
+                    <select name="employment_type" class="rounded-2xl border-slate-200 px-4 py-2.5 sm:py-3 text-sm focus:border-[#006CFF] focus:ring-[#006CFF]">
                         <option value="">Semua tipe pekerjaan</option>
                         @foreach (['full-time', 'part-time', 'internship', 'contract'] as $type)
                             <option value="{{ $type }}" @selected(request('employment_type') === $type)>{{ ucfirst($type) }}</option>
                         @endforeach
                     </select>
-                    <button class="btn-primary">Cari Lowongan</button>
+                    <div class="flex items-center gap-2">
+                        <button type="submit" class="btn-primary flex-1">Cari Lowongan</button>
+                        @if (request('search') || request('employment_type'))
+                            <a href="{{ route('jobs.index') }}" class="btn-secondary px-4 py-2.5">Reset</a>
+                        @endif
+                    </div>
                 </form>
 
                 <div class="space-y-4">
                     @forelse ($jobVacancies as $job)
                         <div class="gojek-card gojek-card-interactive">
                             <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <h3 class="text-xl font-bold text-slate-900">{{ $job->title }}</h3>
-                                        <span class="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-[#006CFF] border border-blue-100">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">{{ $job->title }}</h3>
+                                        <span class="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-[#006CFF] border border-blue-100">
                                             {{ ucfirst($job->employment_type) }}
                                         </span>
                                     </div>
-                                    <p class="mt-1 text-sm text-slate-500 font-medium">{{ $job->company }} &middot; {{ $job->location }}</p>
-                                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">{{ \Illuminate\Support\Str::limit($job->description, 180) }}</p>
+                                    <p class="mt-1 text-xs sm:text-sm text-slate-500 font-medium">{{ $job->company }} &middot; {{ $job->location }}</p>
+                                    <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">{{ \Illuminate\Support\Str::limit($job->description, 180) }}</p>
                                 </div>
-                                <div class="flex gap-2">
-                                    <a href="{{ route('jobs.show', $job) }}" class="btn-primary">Lihat Detail &rarr;</a>
+                                <div class="flex shrink-0">
+                                    <a href="{{ route('jobs.show', $job) }}" class="btn-primary w-full sm:w-auto justify-center">Lihat Detail &rarr;</a>
                                 </div>
                             </div>
                         </div>

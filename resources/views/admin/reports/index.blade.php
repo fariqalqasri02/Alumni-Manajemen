@@ -178,17 +178,17 @@
 
     <!-- Data Alumni Table -->
     <section class="rounded-3xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between gap-4">
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <div>
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">Sampel Data Alumni Terdaftar</h3>
                 <p class="text-xs text-slate-400 mt-0.5">10 alumni terakhir yang terdaftar dalam sistem portal alumni FST</p>
             </div>
-            <a href="{{ route('admin.users.index') }}" class="text-xs font-bold text-[#006CFF] hover:underline">
+            <a href="{{ route('admin.users.index') }}" class="text-xs font-bold text-[#006CFF] hover:underline self-start sm:self-auto">
                 Kelola Semua User &rarr;
             </a>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto hidden md:block">
             <table class="w-full text-left text-xs sm:text-sm">
                 <thead>
                     <tr class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -220,6 +220,25 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+
+        <div class="p-4 space-y-2.5 md:hidden">
+            @forelse ($reportData['users']->take(10) as $user)
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" class="h-8 w-8 rounded-full object-cover ring-2 ring-slate-100 shrink-0">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-900 truncate">{{ $user->name }}</p>
+                            <p class="text-[11px] text-slate-500 truncate">{{ $user->email }}</p>
+                        </div>
+                    </div>
+                    <span class="shrink-0 inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold {{ $user->role === 'admin' ? 'bg-purple-50 text-purple-700 border border-purple-200/60' : 'bg-blue-50 text-[#006CFF] border border-blue-200/60' }}">
+                        {{ ucfirst($user->role) }}
+                    </span>
+                </div>
+            @empty
+                <p class="py-8 text-center text-xs text-slate-400">Belum ada alumni terdaftar.</p>
+            @endforelse
         </div>
     </section>
 

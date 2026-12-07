@@ -115,11 +115,11 @@
                                 id="admin-email"
                                 type="email"
                                 name="email"
-                                value="{{ old('email', 'admin@alumni.test') }}"
+                                value="{{ old('email') }}"
                                 required
                                 autofocus
                                 autocomplete="username"
-                                placeholder="admin@alumni.test"
+                                placeholder="admin@uinril.ac.id"
                                 class="block w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
                             >
                         </div>
@@ -183,19 +183,8 @@
                     </div>
                 </form>
 
-                <!-- Helper Credential Hint -->
-                <div class="mt-6 pt-5 border-t border-slate-800/80">
-                    <div class="rounded-xl bg-slate-800/60 border border-slate-700/50 p-3 text-[11px] text-slate-300 flex items-start gap-2.5">
-                        <span class="text-amber-400 text-sm leading-none mt-0.5">&#9432;</span>
-                        <div>
-                            <span class="font-bold text-slate-200">Akun Pengelola Default:</span>
-                            <p class="mt-0.5 text-slate-400">Email: <code class="text-cyan-300 font-mono">admin@alumni.test</code> &middot; Sandi: <code class="text-cyan-300 font-mono">password</code></p>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Footer Links inside Card -->
-                <div class="mt-5 text-center">
+                <div class="mt-6 pt-5 border-t border-slate-800/80 text-center">
                     <a href="{{ route('login') }}" class="text-xs font-semibold text-slate-400 hover:text-white transition">
                         Bukan Administrator? <span class="text-cyan-400 hover:underline">Masuk ke Portal Alumni &rarr;</span>
                     </a>

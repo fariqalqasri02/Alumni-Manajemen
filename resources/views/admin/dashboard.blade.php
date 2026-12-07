@@ -9,7 +9,7 @@
                 <svg class="h-4 w-4 text-emerald-600 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
-                <span class="hidden sm:inline">Export Excel</span>
+                <span>Export Excel</span>
             </a>
             <a
                 href="{{ route('admin.reports.pdf') }}"
@@ -19,7 +19,7 @@
                 <svg class="h-4 w-4 text-white group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
-                <span class="hidden sm:inline">Export PDF</span>
+                <span>Export PDF</span>
             </a>
         </div>
     </x-slot>
@@ -72,10 +72,10 @@
             </div>
 
             <!-- Quick Action Shortcut Buttons -->
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 shrink-0">
                 <a
                     href="{{ route('admin.jobs.create') }}"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white text-[#0050C7] hover:bg-blue-50 text-xs sm:text-sm font-bold shadow-lg shadow-black/10 transition-all hover:scale-105 active:scale-95 group"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white text-[#0050C7] hover:bg-blue-50 text-xs sm:text-sm font-bold shadow-lg shadow-black/10 transition-all hover:scale-105 active:scale-95 group"
                 >
                     <svg class="h-4 w-4 text-[#0050C7] group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -84,7 +84,7 @@
                 </a>
                 <a
                     href="{{ route('admin.events.create') }}"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold border border-white/20 transition-all hover:scale-105 active:scale-95"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold border border-white/20 transition-all hover:scale-105 active:scale-95"
                 >
                     <svg class="h-4 w-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -237,7 +237,7 @@
                 </a>
             </div>
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto hidden md:block">
                 <table class="w-full text-left text-xs sm:text-sm">
                     <thead>
                         <tr class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -301,7 +301,41 @@
                 </table>
             </div>
 
-            <div class="p-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <!-- Mobile Card List: Pendaftaran Terbaru -->
+            <div class="p-4 space-y-3 md:hidden">
+                @forelse ($latestRegistrations as $registration)
+                    <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img
+                                    src="{{ $registration->user?->avatar_url }}"
+                                    alt="{{ $registration->user?->name ?? 'User' }}"
+                                    class="h-8 w-8 rounded-full object-cover ring-2 ring-slate-100 shrink-0"
+                                >
+                                <div class="min-w-0">
+                                    <p class="font-bold text-slate-900 text-xs truncate">{{ $registration->user?->name ?? 'Alumni tidak tersedia' }}</p>
+                                    <p class="text-[11px] text-slate-400 truncate">{{ $registration->user?->email }}</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $statusClass($registration->status) }}">
+                                <span class="h-1.5 w-1.5 rounded-full {{ $statusDot($registration->status) }}"></span>
+                                {{ ucfirst($registration->status) }}
+                            </span>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2 text-xs">
+                            <p class="font-semibold text-slate-800 truncate">{{ $registration->event?->title ?? 'Kegiatan tidak tersedia' }}</p>
+                            <span class="text-[10px] text-slate-400 shrink-0">{{ optional($registration->registered_at)->format('d M Y') ?? '-' }}</span>
+                        </div>
+                    </div>
+                @empty
+                    <div class="py-8 text-center">
+                        <p class="text-sm font-bold text-slate-700">Belum Ada Pendaftaran</p>
+                        <p class="text-xs text-slate-400">Pendaftaran kegiatan dari alumni akan tampil otomatis di sini.</p>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="p-3.5 bg-slate-50/70 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-medium">
                 <span>Menampilkan {{ $latestRegistrations->count() }} pendaftaran terakhir</span>
                 <a href="{{ route('admin.events.index') }}" class="font-bold text-[#006CFF] hover:underline">Kelola Agenda Kegiatan &rarr;</a>
             </div>

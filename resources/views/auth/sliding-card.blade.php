@@ -19,7 +19,7 @@
             }
         }
     }"
-    class="auth-slider-wrapper relative w-full max-w-4xl lg:max-w-[960px] min-h-[640px] md:min-h-[660px] bg-white rounded-[32px] shadow-2xl shadow-blue-950/15 border border-slate-100 overflow-hidden"
+    class="auth-slider-wrapper relative w-full max-w-4xl lg:max-w-[960px] md:min-h-[680px] bg-white rounded-3xl md:rounded-[32px] shadow-2xl shadow-blue-950/15 border border-slate-100 overflow-hidden"
 >
     <!-- =========================================================================
          MOBILE TOP SWITCHER (visible on screens < md)
@@ -49,7 +49,7 @@
          PANEL 1: LOGIN FORM (Left Half on Desktop)
          ========================================================================= -->
     <div
-        class="w-full md:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-700 ease-in-out md:absolute md:inset-y-0 md:left-0"
+        class="w-full md:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-700 ease-in-out md:absolute md:inset-y-0 md:left-0 md:overflow-y-auto"
         :class="{
             'block': !isRegister,
             'hidden md:flex': isRegister,
@@ -91,7 +91,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('login') }}" x-data="{ isSubmitting: false }" @submit="isSubmitting = true" class="mt-5 space-y-3.5">
+        <form method="POST" action="{{ route('login') }}" x-data="{ isSubmitting: false, showPassword: false }" @submit="isSubmitting = true" class="mt-5 space-y-3.5">
             @csrf
 
             <!-- Email Address -->
@@ -109,7 +109,7 @@
                         required
                         autofocus
                         autocomplete="username"
-                        placeholder="johndoe@gmail.com"
+                        placeholder="Masukkan alamat email"
                         class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2.5 pl-10 pr-3.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     >
                 </div>
@@ -125,13 +125,22 @@
                     </div>
                     <input
                         id="login-password"
-                        type="password"
+                        :type="showPassword ? 'text' : 'password'"
                         name="password"
                         required
                         autocomplete="current-password"
                         placeholder="••••••••"
-                        class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2.5 pl-10 pr-3.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2.5 pl-10 pr-10 text-xs sm:text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     >
+                    <button
+                        type="button"
+                        @click="showPassword = !showPassword"
+                        aria-label="Tampilkan atau sembunyikan password"
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                    >
+                        <svg x-show="!showPassword" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        <svg x-show="showPassword" x-cloak class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
+                    </button>
                 </div>
                 <x-input-error :messages="$errors->get('password')" class="mt-1 text-xs" />
             </div>
@@ -178,27 +187,12 @@
             </div>
         </form>
 
-        <!-- Social Icons Row -->
-        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-center gap-3">
-            <span class="text-[11px] font-semibold text-slate-400 mr-1">Atau masuk dengan:</span>
+        <!-- Google Login Row -->
+        <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-center gap-3">
+            <span class="text-[11px] font-semibold text-slate-400">Atau masuk dengan:</span>
             <button type="button" title="Masuk dengan Google" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
                 <svg class="h-4 w-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.4l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.9 6.4C.7 8.8 0 10.8 0 12s.7 3.2 1.9 5.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.4C3.7 20.2 7.5 23 12 23z"/></svg>
             </button>
-            <button type="button" title="Masuk dengan GitHub" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            </button>
-            <button type="button" title="Masuk dengan Facebook" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-[#1877F2] transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </button>
-        </div>
-
-        <!-- Admin Portal Switcher Link -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Akses Pengelola Kampus?</span>
-            <a href="{{ route('admin.login') }}" class="font-bold text-[#006CFF] hover:text-[#0050C7] hover:underline inline-flex items-center gap-1 group">
-                <span>Login Administrator</span>
-                <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
         </div>
 
         <!-- Mobile Switch Prompt -->
@@ -214,7 +208,7 @@
          PANEL 2: REGISTER FORM (Right Half on Desktop)
          ========================================================================= -->
     <div
-        class="w-full md:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-700 ease-in-out md:absolute md:inset-y-0 md:right-0"
+        class="w-full md:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center transition-all duration-700 ease-in-out md:absolute md:inset-y-0 md:right-0 md:overflow-y-auto"
         :class="{
             'block': isRegister,
             'hidden md:flex': !isRegister,
@@ -235,7 +229,7 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign up</h2>
         <p class="mt-0.5 text-xs text-slate-500">Lengkapi data untuk membuat akun alumni resmi.</p>
 
-        <form method="POST" action="{{ route('register') }}" class="mt-4 space-y-3">
+        <form method="POST" action="{{ route('register') }}" x-data="{ isSubmitting: false, showPassword: false, showConfirm: false }" @submit="isSubmitting = true" class="mt-4 space-y-3">
             @csrf
 
             <!-- 1. Name -->
@@ -281,8 +275,8 @@
                 <x-input-error :messages="$errors->get('email')" class="mt-1 text-xs" />
             </div>
 
-            <!-- 3 & 4. NIM & Phone in 2 Columns -->
-            <div class="grid grid-cols-2 gap-2.5">
+            <!-- 3 & 4. NIM & Phone in Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2.5">
                 <div>
                     <label for="reg-nim" class="block text-[11px] font-semibold text-slate-700 mb-1">NIM / Registrasi</label>
                     <div class="relative">
@@ -320,8 +314,8 @@
                 </div>
             </div>
 
-            <!-- 5 & 6. Password & Confirm Password in 2 Columns -->
-            <div class="grid grid-cols-2 gap-2.5">
+            <!-- 5 & 6. Password & Confirm Password in Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-2.5">
                 <div>
                     <label for="reg-password" class="block text-[11px] font-semibold text-slate-700 mb-1">Password</label>
                     <div class="relative">
@@ -330,13 +324,22 @@
                         </div>
                         <input
                             id="reg-password"
-                            type="password"
+                            :type="showPassword ? 'text' : 'password'"
                             name="password"
                             required
                             autocomplete="new-password"
                             placeholder="••••••••"
-                            class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-8 pr-2.5 text-xs text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-8 pr-9 text-xs text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         >
+                        <button
+                            type="button"
+                            @click="showPassword = !showPassword"
+                            aria-label="Tampilkan atau sembunyikan password"
+                            class="absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                        >
+                            <svg x-show="!showPassword" class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            <svg x-show="showPassword" x-cloak class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
+                        </button>
                     </div>
                     <x-input-error :messages="$errors->get('password')" class="mt-1 text-[11px]" />
                 </div>
@@ -349,13 +352,22 @@
                         </div>
                         <input
                             id="reg-password_confirmation"
-                            type="password"
+                            :type="showConfirm ? 'text' : 'password'"
                             name="password_confirmation"
                             required
                             autocomplete="new-password"
                             placeholder="••••••••"
-                            class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-8 pr-2.5 text-xs text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            class="block w-full rounded-xl border border-slate-200 bg-slate-50/80 py-2 pl-8 pr-9 text-xs text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         >
+                        <button
+                            type="button"
+                            @click="showConfirm = !showConfirm"
+                            aria-label="Tampilkan atau sembunyikan konfirmasi password"
+                            class="absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                        >
+                            <svg x-show="!showConfirm" class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            <svg x-show="showConfirm" x-cloak class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
+                        </button>
                     </div>
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1 text-[11px]" />
                 </div>
@@ -365,25 +377,30 @@
             <div class="pt-2">
                 <button
                     type="submit"
-                    class="w-full rounded-xl bg-[#006CFF] hover:bg-[#0056D2] py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all duration-200 hover:shadow-blue-500/40 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                    :disabled="isSubmitting"
+                    class="w-full rounded-xl bg-[#006CFF] hover:bg-[#0056D2] py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all duration-200 hover:shadow-blue-500/40 active:scale-[0.99] disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
                 >
-                    <span>Daftar Akun Alumni</span>
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                    <template x-if="!isSubmitting">
+                        <span class="flex items-center gap-2">
+                            <span>Daftar Akun Alumni</span>
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                        </span>
+                    </template>
+                    <template x-if="isSubmitting">
+                        <span class="flex items-center gap-2">
+                            <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                            <span>Mendaftarkan Akun...</span>
+                        </span>
+                    </template>
                 </button>
             </div>
         </form>
 
-        <!-- Social Icons Row -->
-        <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-center gap-3">
-            <span class="text-[11px] font-semibold text-slate-400 mr-1">Atau daftar dengan:</span>
+        <!-- Google Register Row -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-3">
+            <span class="text-[11px] font-semibold text-slate-400">Atau daftar dengan:</span>
             <button type="button" title="Daftar dengan Google" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.4l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.9 6.4C.7 8.8 0 10.8 0 12s.7 3.2 1.9 5.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.4C3.7 20.2 7.5 23 12 23z"/></svg>
-            </button>
-            <button type="button" title="Daftar dengan GitHub" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            </button>
-            <button type="button" title="Daftar dengan Facebook" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-[#1877F2] transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </button>
         </div>
 

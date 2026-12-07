@@ -221,9 +221,28 @@
             <!-- =========================================================================
                  MOBILE DRAWER (Screens < lg)
                  ========================================================================= -->
-            <div x-show="mobileAdminOpen" x-cloak style="display: none;" class="fixed inset-0 z-50 flex lg:hidden">
-                <div x-show="mobileAdminOpen" @click="mobileAdminOpen = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"></div>
-                <div x-show="mobileAdminOpen" class="relative flex w-full max-w-xs flex-1 flex-col bg-gradient-to-b from-[#012555] via-[#02377c] to-[#011d44] text-white p-5 shadow-2xl">
+            <div x-show="mobileAdminOpen" x-cloak style="display: none;" class="fixed inset-0 z-[60] flex lg:hidden">
+                <div
+                    x-show="mobileAdminOpen"
+                    x-transition:enter="transition-opacity ease-linear duration-200"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition-opacity ease-linear duration-200"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    @click="mobileAdminOpen = false"
+                    class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
+                ></div>
+                <div
+                    x-show="mobileAdminOpen"
+                    x-transition:enter="transition ease-in-out duration-200 transform"
+                    x-transition:enter-start="-translate-x-full"
+                    x-transition:enter-end="translate-x-0"
+                    x-transition:leave="transition ease-in-out duration-200 transform"
+                    x-transition:leave-start="translate-x-0"
+                    x-transition:leave-end="-translate-x-full"
+                    class="relative flex w-full max-w-[290px] flex-1 flex-col bg-gradient-to-b from-[#012555] via-[#02377c] to-[#011d44] text-white p-5 shadow-2xl overflow-y-auto"
+                >
                     <div class="flex items-center justify-between pb-4 border-b border-white/10">
                         <div class="flex items-center gap-3">
                             <img src="{{ $facultyLogo }}" alt="Logo UIN RIL" class="h-9 w-9 object-contain">
@@ -345,7 +364,11 @@
 
                     <!-- Right: Actions Slot, Quick Portal Switch, & Topbar Notification -->
                     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                        {{ $actions ?? '' }}
+                        @isset($actions)
+                            <div class="hidden sm:flex items-center gap-2">
+                                {{ $actions }}
+                            </div>
+                        @endisset
 
                         <!-- Date Badge (Desktop only) -->
                         <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-500">
@@ -384,7 +407,12 @@
                 </header>
 
                 <!-- Main Content Slot with Page Glide Animation -->
-                <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 page-transition-anim">
+                <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 page-transition-anim">
+                    @isset($actions)
+                        <div class="sm:hidden flex flex-wrap items-center gap-2">
+                            {{ $actions }}
+                        </div>
+                    @endisset
                     {{ $slot }}
                 </main>
 
@@ -435,7 +463,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
             @click="showNotifModal = false"
-            class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
+            class="fixed inset-0 z-[55] bg-slate-900/40 backdrop-blur-xs lg:hidden"
         ></div>
 
         <!-- Flyout Popover Notifikasi Sistem Admin -->
@@ -451,7 +479,7 @@
             x-transition:leave-end="opacity-0 translate-y-3 scale-95"
             @keydown.escape.window="showNotifModal = false"
             @click.outside="showNotifModal = false"
-            class="fixed z-50 bottom-4 left-4 right-4 sm:left-6 sm:right-6 lg:right-auto lg:bottom-6 lg:left-76 w-auto lg:w-96 rounded-3xl bg-white shadow-2xl ring-1 ring-slate-900/10 overflow-hidden border border-slate-100"
+            class="fixed z-[60] bottom-4 left-3 right-3 sm:left-6 sm:right-6 lg:right-auto lg:bottom-6 lg:left-76 w-auto lg:w-96 rounded-3xl bg-white shadow-2xl ring-1 ring-slate-900/10 overflow-hidden border border-slate-100"
         >
             <!-- Modal Header -->
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-blue-50/80 via-white to-slate-50/50">

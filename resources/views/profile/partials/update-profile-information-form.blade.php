@@ -61,12 +61,16 @@
             <p class="mt-1 text-xs sm:text-sm text-slate-500">Perbarui foto profil, identitas, riwayat pendidikan, dan pekerjaan.</p>
         </div>
         @if (session('status') === 'avatar-updated')
-            <div class="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700 border border-emerald-200">
+            <div class="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700 border border-emerald-200 self-start sm:self-auto">
                 <span>✓</span> Foto profil berhasil diperbarui!
             </div>
         @elseif (session('status') === 'avatar-deleted')
-            <div class="inline-flex items-center gap-2 rounded-xl bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-700 border border-amber-200">
+            <div class="inline-flex items-center gap-2 rounded-xl bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-700 border border-amber-200 self-start sm:self-auto">
                 <span>✓</span> Foto profil telah dihapus.
+            </div>
+        @elseif (session('status') === 'profile-updated')
+            <div class="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+                <span>✓</span> Data profil berhasil diperbarui!
             </div>
         @endif
     </header>
@@ -128,13 +132,13 @@
         x-show="showModal"
         x-cloak
         style="display: none;"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+        class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
         role="dialog"
         aria-modal="true"
     >
         <div
             @click.away="closeModal()"
-            class="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-slate-100 transition-all overflow-hidden"
+            class="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 sm:p-6 shadow-2xl border border-slate-100 transition-all"
         >
             <!-- Header Modal -->
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -362,8 +366,8 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-4">
-            <x-primary-button>Simpan Profil</x-primary-button>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <x-primary-button class="w-full sm:w-auto justify-center">Simpan Profil</x-primary-button>
             @if (session('status') === 'profile-updated')
                 <p class="text-sm font-semibold text-emerald-600">✓ Data profil berhasil diperbarui.</p>
             @endif

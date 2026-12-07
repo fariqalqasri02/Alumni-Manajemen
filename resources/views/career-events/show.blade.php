@@ -14,7 +14,7 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="mx-auto max-w-4xl space-y-6 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-4xl space-y-6 px-4 sm:px-6 lg:px-8">
 
             @if (session('status'))
                 <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-800 flex items-center gap-2.5 shadow-xs">
@@ -33,12 +33,12 @@
             <div class="gojek-card space-y-6">
                 <!-- Header Info -->
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between border-b border-slate-100 pb-6">
-                    <div class="flex items-start gap-4">
-                        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-3xl font-black text-amber-600 border border-amber-100 shadow-sm shrink-0">
+                    <div class="flex items-start gap-3.5 sm:gap-4">
+                        <div class="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-amber-50 text-2xl sm:text-3xl font-black text-amber-600 border border-amber-100 shadow-sm shrink-0">
                             📅
                         </div>
-                        <div>
-                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{{ $careerEvent->title }}</h1>
+                        <div class="min-w-0 flex-1">
+                            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">{{ $careerEvent->title }}</h1>
                             <div class="mt-3 flex flex-wrap gap-2">
                                 <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-100">
                                     {{ $careerEvent->event_type }}
@@ -98,23 +98,25 @@
                         </div>
 
                         <!-- Real-time Countdown Counter Blocks -->
-                        <div class="mt-5 pt-4 border-t border-blue-200/60 flex items-center gap-2 sm:gap-3 flex-wrap">
-                            <span class="text-xs font-bold text-blue-900 mr-1">Hitung Mundur:</span>
-                            <div class="flex items-center justify-center flex-col px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs min-w-[54px]">
-                                <span class="font-mono text-base font-black text-[#006CFF]" x-text="days">0</span>
-                                <span class="text-[9px] font-bold text-slate-500 uppercase">Hari</span>
-                            </div>
-                            <div class="flex items-center justify-center flex-col px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs min-w-[54px]">
-                                <span class="font-mono text-base font-black text-[#006CFF]" x-text="hours">0</span>
-                                <span class="text-[9px] font-bold text-slate-500 uppercase">Jam</span>
-                            </div>
-                            <div class="flex items-center justify-center flex-col px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs min-w-[54px]">
-                                <span class="font-mono text-base font-black text-[#006CFF]" x-text="minutes">0</span>
-                                <span class="text-[9px] font-bold text-slate-500 uppercase">Menit</span>
-                            </div>
-                            <div class="flex items-center justify-center flex-col px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs min-w-[54px]">
-                                <span class="font-mono text-base font-black text-[#006CFF]" x-text="seconds">0</span>
-                                <span class="text-[9px] font-bold text-slate-500 uppercase">Detik</span>
+                        <div class="mt-5 pt-4 border-t border-blue-200/60 space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-3">
+                            <span class="block text-xs font-bold text-blue-900 sm:mr-1">Hitung Mundur:</span>
+                            <div class="grid grid-cols-4 sm:flex sm:items-center gap-2 sm:gap-3">
+                                <div class="flex items-center justify-center flex-col px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs sm:min-w-[54px]">
+                                    <span class="font-mono text-base font-black text-[#006CFF]" x-text="days">0</span>
+                                    <span class="text-[9px] font-bold text-slate-500 uppercase">Hari</span>
+                                </div>
+                                <div class="flex items-center justify-center flex-col px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs sm:min-w-[54px]">
+                                    <span class="font-mono text-base font-black text-[#006CFF]" x-text="hours">0</span>
+                                    <span class="text-[9px] font-bold text-slate-500 uppercase">Jam</span>
+                                </div>
+                                <div class="flex items-center justify-center flex-col px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs sm:min-w-[54px]">
+                                    <span class="font-mono text-base font-black text-[#006CFF]" x-text="minutes">0</span>
+                                    <span class="text-[9px] font-bold text-slate-500 uppercase">Menit</span>
+                                </div>
+                                <div class="flex items-center justify-center flex-col px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-2xs sm:min-w-[54px]">
+                                    <span class="font-mono text-base font-black text-[#006CFF]" x-text="seconds">0</span>
+                                    <span class="text-[9px] font-bold text-slate-500 uppercase">Detik</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -158,26 +160,26 @@
                 </div>
 
                 <!-- Registration / Action Area -->
-                <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-100">
-                    <a href="{{ route('events.index') }}" class="btn-secondary">
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 pt-6 border-t border-slate-100">
+                    <a href="{{ route('events.index') }}" class="btn-secondary w-full sm:w-auto justify-center">
                         &larr; Lihat Kegiatan Lainnya
                     </a>
-                    <div>
+                    <div class="w-full sm:w-auto">
                         @if ($careerEvent->isExpired())
-                            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-500 cursor-not-allowed">
+                            <div class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-500 cursor-not-allowed">
                                 <span>🔒</span>
                                 <span>Pendaftaran Ditutup (Kegiatan Telah Berakhir)</span>
                             </div>
                         @elseif (! $registration)
                             <form method="POST" action="{{ route('events.register', $careerEvent) }}">
                                 @csrf
-                                <button type="submit" class="btn-pill-primary flex items-center gap-2 cursor-pointer">
+                                <button type="submit" class="btn-pill-primary w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer">
                                     <span>Daftar Kegiatan Sekarang</span>
                                     <span>&rarr;</span>
                                 </button>
                             </form>
                         @else
-                            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-sm font-bold text-emerald-700 shadow-sm">
+                            <div class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-emerald-700 shadow-sm">
                                 <span>✓</span>
                                 <span>Anda Sudah Terdaftar ({{ ucfirst($registration->status) }})</span>
                             </div>

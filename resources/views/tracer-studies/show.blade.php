@@ -11,7 +11,7 @@
                         <p class="text-xs text-slate-500 mt-0.5">{{ $tracerStudy->user?->email }} &middot; Tahun Survei {{ $tracerStudy->survey_year }}</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <span class="rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-100">
                         ✓ {{ ucfirst(str_replace('_', ' ', $tracerStudy->employment_status)) }}
                     </span>
