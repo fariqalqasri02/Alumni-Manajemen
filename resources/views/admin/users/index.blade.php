@@ -79,8 +79,8 @@
             </div>
 
             <!-- Search Form -->
-            <form method="GET" action="{{ route('admin.users.index') }}" class="flex items-center gap-2 max-w-md w-full sm:w-auto">
-                <div class="relative flex-1">
+            <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-wrap sm:flex-nowrap items-center gap-2 max-w-md w-full sm:w-auto">
+                <div class="relative flex-1 min-w-[180px]">
                     <input
                         type="text"
                         name="search"

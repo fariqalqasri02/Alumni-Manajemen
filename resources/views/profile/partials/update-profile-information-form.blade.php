@@ -124,6 +124,8 @@
                 @endif
             </div>
             <p class="text-[11px] text-slate-400 mt-2">Dukungan format JPG, PNG, atau WebP (maksimal 5MB).</p>
+            <x-input-error class="mt-2" :messages="$errors->get('avatar_file')" />
+            <x-input-error class="mt-2" :messages="$errors->get('avatar_camera')" />
         </div>
     </div>
 
@@ -339,30 +341,37 @@
             <div class="md:col-span-2">
                 <x-input-label for="address" :value="'Alamat'" />
                 <textarea id="address" name="address" class="mt-1 block w-full rounded-2xl border-slate-200 shadow-sm focus:border-[#006CFF] focus:ring-[#006CFF]">{{ old('address', optional($user->profile)->address) }}</textarea>
+                <x-input-error class="mt-2" :messages="$errors->get('address')" />
             </div>
             <div class="md:col-span-2">
                 <x-input-label for="education_history" :value="'Riwayat Pendidikan'" />
                 <textarea id="education_history" name="education_history" class="mt-1 block w-full rounded-2xl border-slate-200 shadow-sm focus:border-[#006CFF] focus:ring-[#006CFF]">{{ old('education_history', optional($user->profile)->education_history) }}</textarea>
+                <x-input-error class="mt-2" :messages="$errors->get('education_history')" />
             </div>
             <div class="md:col-span-2">
                 <x-input-label for="skills" :value="'Keterampilan'" />
                 <textarea id="skills" name="skills" class="mt-1 block w-full rounded-2xl border-slate-200 shadow-sm focus:border-[#006CFF] focus:ring-[#006CFF]">{{ old('skills', optional($user->profile)->skills) }}</textarea>
+                <x-input-error class="mt-2" :messages="$errors->get('skills')" />
             </div>
             <div class="md:col-span-2">
                 <x-input-label for="work_experience" :value="'Pengalaman Kerja'" />
                 <textarea id="work_experience" name="work_experience" class="mt-1 block w-full rounded-2xl border-slate-200 shadow-sm focus:border-[#006CFF] focus:ring-[#006CFF]">{{ old('work_experience', optional($user->profile)->work_experience) }}</textarea>
+                <x-input-error class="mt-2" :messages="$errors->get('work_experience')" />
             </div>
             <div>
                 <x-input-label for="current_company" :value="'Perusahaan Saat Ini'" />
                 <x-text-input id="current_company" name="current_company" type="text" class="mt-1 block w-full" :value="old('current_company', optional($user->profile)->current_company)" />
+                <x-input-error class="mt-2" :messages="$errors->get('current_company')" />
             </div>
             <div>
                 <x-input-label for="current_position" :value="'Posisi Saat Ini'" />
                 <x-text-input id="current_position" name="current_position" type="text" class="mt-1 block w-full" :value="old('current_position', optional($user->profile)->current_position)" />
+                <x-input-error class="mt-2" :messages="$errors->get('current_position')" />
             </div>
             <div class="md:col-span-2">
                 <x-input-label for="linkedin_url" :value="'URL LinkedIn'" />
-                <x-text-input id="linkedin_url" name="linkedin_url" type="url" class="mt-1 block w-full" :value="old('linkedin_url', optional($user->profile)->linkedin_url)" />
+                <x-text-input id="linkedin_url" name="linkedin_url" type="url" placeholder="https://www.linkedin.com/in/username" class="mt-1 block w-full" :value="old('linkedin_url', optional($user->profile)->linkedin_url)" />
+                <x-input-error class="mt-2" :messages="$errors->get('linkedin_url')" />
             </div>
         </div>
 

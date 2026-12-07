@@ -67,9 +67,15 @@
                                         <span>🏢 <strong>{{ $job->company }}</strong></span>
                                         <span>&middot;</span>
                                         <span>📍 {{ $job->location }}</span>
-                                        @if ($job->salary_min || $job->salary_max)
+                                        @if ($job->salary_min !== null && $job->salary_max !== null)
                                             <span>&middot;</span>
-                                            <span class="text-emerald-600 font-bold">💰 Rp {{ number_format($job->salary_min, 0, ',', '.') }} - {{ number_format($job->salary_max, 0, ',', '.') }}</span>
+                                            <span class="text-emerald-600 font-bold">💰 Rp {{ number_format((float) $job->salary_min, 0, ',', '.') }} - Rp {{ number_format((float) $job->salary_max, 0, ',', '.') }}</span>
+                                        @elseif ($job->salary_min !== null)
+                                            <span>&middot;</span>
+                                            <span class="text-emerald-600 font-bold">💰 Mulai Rp {{ number_format((float) $job->salary_min, 0, ',', '.') }}</span>
+                                        @elseif ($job->salary_max !== null)
+                                            <span>&middot;</span>
+                                            <span class="text-emerald-600 font-bold">💰 Hingga Rp {{ number_format((float) $job->salary_max, 0, ',', '.') }}</span>
                                         @endif
                                         @if ($job->deadline)
                                             <span>&middot;</span>

@@ -16,8 +16,11 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 mt-5">
+            <a href="{{ route('login') }}" class="text-xs font-semibold text-slate-500 hover:text-[#006CFF] text-center sm:text-left transition">
+                &larr; Kembali ke Login
+            </a>
+            <x-primary-button class="w-full sm:w-auto justify-center">
                 {{ __('Email Password Reset Link') }}
             </x-primary-button>
         </div>

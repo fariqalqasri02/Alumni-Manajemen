@@ -94,9 +94,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-5 relative h-64">
-                    <canvas id="tracerChart" data-chart='@json($reportData['tracerDistribution'])'></canvas>
-                </div>
+                @if ($reportData['tracerDistribution']->isNotEmpty())
+                    <div class="mt-5 relative h-64">
+                        <canvas id="tracerChart" data-chart='@json($reportData['tracerDistribution'])'></canvas>
+                    </div>
+                @else
+                    <div class="py-16 text-center text-xs text-slate-400">Belum ada data tracer study untuk ditampilkan.</div>
+                @endif
             </div>
         </div>
 
@@ -114,9 +118,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-5 relative h-64">
-                    <canvas id="eventChart" data-chart='@json($reportData['eventPerformance'])'></canvas>
-                </div>
+                @if ($reportData['eventPerformance']->isNotEmpty())
+                    <div class="mt-5 relative h-64">
+                        <canvas id="eventChart" data-chart='@json($reportData['eventPerformance'])'></canvas>
+                    </div>
+                @else
+                    <div class="py-16 text-center text-xs text-slate-400">Belum ada data agenda kegiatan untuk ditampilkan.</div>
+                @endif
             </div>
         </div>
     </section>

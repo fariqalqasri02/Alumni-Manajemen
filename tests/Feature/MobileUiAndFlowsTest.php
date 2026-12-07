@@ -98,4 +98,52 @@ class MobileUiAndFlowsTest extends TestCase
         $response->assertDontSee('Akses Pengelola Kampus');
         $response->assertDontSee('johndoe@gmail.com');
     }
+
+    public function test_salary_validation_and_single_bound_salary_display_work_cleanly(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->post(route('admin.jobs.store'), [
+                'title' => 'Data Analyst',
+                'company' => 'PT Data Nusantara',
+                'location' => 'Bandar Lampung',
+                'employment_type' => 'full-time',
+                'salary_min' => 8000000,
+                'salary_max' => 5000000,
+                'description' => 'Analisis data.',
+            ])
+            ->assertSessionHasErrors('salary_max');
+
+        $this->actingAs($admin)
+            ->post(route('admin.jobs.store'), [
+                'title' => 'Data Analyst',
+                'company' => 'PT Data Nusantara',
+                'location' => 'Bandar Lampung',
+                'employment_type' => 'full-time',
+                'salary_min' => 8000000,
+                'description' => 'Analisis data.',
+                'is_published' => 1,
+            ])
+            ->assertRedirect(route('admin.jobs.index'));
+
+        $list = $this->actingAs($admin)->get(route('admin.jobs.index'));
+        $list->assertOk();
+        $list->assertSee('Mulai Rp 8.000.000');
+        $list->assertDontSee('8.000.000 - 0');
+    }
+
+    public function test_landing_ignores_empty_company_in_employed_count_and_forgot_password_has_back_link(): void
+    {
+        $user = User::factory()->create(['role' => 'user']);
+        $user->profile()->create(['current_company' => '']);
+
+        $home = $this->get('/');
+        $home->assertOk();
+        $home->assertSee('data-counter-target="0"', false);
+
+        $forgot = $this->get(route('password.request'));
+        $forgot->assertOk();
+        $forgot->assertSee('Kembali ke Login');
+    }
 }

@@ -58,7 +58,7 @@ class HomeController extends Controller
 
         $employedFromProfile = $this->tableExists('user_profiles')
             ? User::where('role', 'user')
-                ->whereHas('profile', fn ($query) => $query->whereNotNull('current_company'))
+                ->whereHas('profile', fn ($query) => $query->whereNotNull('current_company')->where('current_company', '!=', ''))
                 ->count()
             : 0;
 

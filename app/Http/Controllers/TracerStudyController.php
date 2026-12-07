@@ -51,7 +51,7 @@ class TracerStudyController extends Controller
 
     public function show(TracerStudy $tracerStudy): View
     {
-        abort_unless(request()->user()->isAdmin() || $tracerStudy->user_id === request()->user()->id, 403);
+        abort_unless(request()->user()->isAdmin(), 403);
 
         return view('tracer-studies.show', compact('tracerStudy'));
     }

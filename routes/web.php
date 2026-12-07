@@ -29,7 +29,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/kegiatan/{careerEvent}', [CareerEventController::class, 'show'])->name('events.show');
     Route::post('/kegiatan/{careerEvent}/daftar', [CareerEventController::class, 'register'])->name('events.register');
 
-    Route::resource('tracer-studies', TracerStudyController::class)->except(['destroy']);
+    Route::resource('tracer-studies', TracerStudyController::class)->only(['index', 'create', 'store', 'edit', 'update']);
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

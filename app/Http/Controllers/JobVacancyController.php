@@ -7,6 +7,7 @@ use App\Models\SystemNotification;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class JobVacancyController extends Controller
 {
@@ -103,7 +104,7 @@ class JobVacancyController extends Controller
             'location' => ['required', 'string', 'max:255'],
             'employment_type' => ['required', 'in:full-time,part-time,internship,contract'],
             'salary_min' => ['nullable', 'numeric', 'min:0'],
-            'salary_max' => ['nullable', 'numeric', 'min:0'],
+            'salary_max' => ['nullable', 'numeric', 'min:0', Rule::when($request->filled('salary_min'), ['gte:salary_min'])],
             'deadline' => ['nullable', 'date'],
             'is_published' => ['nullable', 'boolean'],
             'description' => ['required', 'string'],

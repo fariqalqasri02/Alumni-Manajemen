@@ -1,20 +1,30 @@
 @php
     $facultyLogo = asset('assets/logo uinril.png');
     $initialMode = $defaultMode ?? (request()->routeIs('register') ? 'register' : 'login');
-    $hasRegisterErrors = $errors->has('name') || $errors->has('nim') || $errors->has('phone') || $errors->has('password_confirmation') || old('name');
+    $hasRegisterErrors = $errors->has('name') || $errors->has('nim') || $errors->has('phone') || $errors->has('password_confirmation') || old('name') || old('nim') || old('phone');
     $startAsRegister = $hasRegisterErrors || ($initialMode === 'register' && !$errors->has('email'));
 @endphp
+
+<style>
+    @media (min-width: 768px) {
+        .auth-slider-wrapper {
+            min-height: 680px;
+        }
+    }
+</style>
 
 <div
     x-data="{
         isRegister: {{ $startAsRegister ? 'true' : 'false' }},
+        googleNotice: false,
         toggleMode(toRegister) {
             this.isRegister = toRegister !== undefined ? toRegister : !this.isRegister;
+            this.googleNotice = false;
             if (this.isRegister) {
-                window.history.replaceState(null, '', '{{ route('register') }}');
+                window.history.replaceState(null, '', '{{ route('register', [], false) }}');
                 document.title = 'Sign up - {{ config('app.name', 'Portal Alumni FST') }}';
             } else {
-                window.history.replaceState(null, '', '{{ route('login') }}');
+                window.history.replaceState(null, '', '{{ route('login', [], false) }}');
                 document.title = 'Login - {{ config('app.name', 'Portal Alumni FST') }}';
             }
         }
@@ -188,11 +198,16 @@
         </form>
 
         <!-- Google Login Row -->
-        <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-center gap-3">
-            <span class="text-[11px] font-semibold text-slate-400">Atau masuk dengan:</span>
-            <button type="button" title="Masuk dengan Google" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <svg class="h-4 w-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.4l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.9 6.4C.7 8.8 0 10.8 0 12s.7 3.2 1.9 5.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.4C3.7 20.2 7.5 23 12 23z"/></svg>
-            </button>
+        <div class="mt-5 pt-3.5 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-center gap-3">
+                <span class="text-[11px] font-semibold text-slate-400">Atau masuk dengan:</span>
+                <button type="button" @click="googleNotice = true" title="Masuk dengan Google" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.4l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.9 6.4C.7 8.8 0 10.8 0 12s.7 3.2 1.9 5.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.4C3.7 20.2 7.5 23 12 23z"/></svg>
+                </button>
+            </div>
+            <p x-show="googleNotice" x-cloak class="text-center text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5">
+                Login dengan Google belum aktif. Silakan masuk menggunakan email dan password.
+            </p>
         </div>
 
         <!-- Mobile Switch Prompt -->
@@ -397,11 +412,16 @@
         </form>
 
         <!-- Google Register Row -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-3">
-            <span class="text-[11px] font-semibold text-slate-400">Atau daftar dengan:</span>
-            <button type="button" title="Daftar dengan Google" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.4l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.9 6.4C.7 8.8 0 10.8 0 12s.7 3.2 1.9 5.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.4C3.7 20.2 7.5 23 12 23z"/></svg>
-            </button>
+        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-center gap-3">
+                <span class="text-[11px] font-semibold text-slate-400">Atau daftar dengan:</span>
+                <button type="button" @click="googleNotice = true" title="Daftar dengan Google" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 transition hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 cursor-pointer">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.4l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/><path fill="#FBBC05" d="M5.6 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.9 6.4C.7 8.8 0 10.8 0 12s.7 3.2 1.9 5.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.4C3.7 20.2 7.5 23 12 23z"/></svg>
+                </button>
+            </div>
+            <p x-show="googleNotice" x-cloak class="text-center text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5">
+                Pendaftaran dengan Google belum aktif. Silakan isi form pendaftaran di atas.
+            </p>
         </div>
 
         <!-- Mobile Switch Prompt -->

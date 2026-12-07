@@ -206,7 +206,7 @@
                 </div>
 
                 <!-- Live Container for Events -->
-                <div class="space-y-4" x-data="{ totalVisible: {{ $careerEvents->count() }} }">
+                <div class="space-y-4" x-data="{ expiredIds: [], markExpired(id) { if (!this.expiredIds.includes(id)) this.expiredIds.push(id); } }">
                     @forelse ($careerEvents as $event)
                         <!-- Single Event Card with Real-Time Expiry and Countdown via Alpine.js -->
                         <div
@@ -222,7 +222,10 @@
                                 updateStatus() {
                                     this.nowMs = Date.now();
                                     if (this.nowMs >= this.endMs) {
-                                        this.isExpired = true;
+                                        if (!this.isExpired) {
+                                            this.isExpired = true;
+                                            this.markExpired({{ $event->id }});
+                                        }
                                         this.isOngoing = false;
                                         this.isUpcoming = false;
                                     } else if (this.nowMs >= this.startMs && this.nowMs < this.endMs) {
@@ -335,6 +338,16 @@
                             <p class="mt-1 text-xs text-slate-400">Kegiatan yang telah melewati batas jadwal otomatis ditutup atau dihapus.</p>
                         </div>
                     @endforelse
+
+                    @if ($careerEvents->isNotEmpty())
+                        <div x-show="expiredIds.length >= {{ $careerEvents->count() }}" x-cloak class="rounded-3xl border border-dashed border-slate-200 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">
+                            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-500 mb-3">
+                                📅
+                            </div>
+                            <h3 class="text-base font-bold text-slate-800">Semua kegiatan pada halaman ini telah selesai</h3>
+                            <p class="mt-1 text-xs text-slate-400">Silakan muat ulang halaman untuk memeriksa agenda aktif terbaru.</p>
+                        </div>
+                    @endif
                 </div>
 
                 {{ $careerEvents->links() }}
